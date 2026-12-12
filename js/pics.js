@@ -450,6 +450,26 @@ def('😵‍💫', () => face('dizzy'));
 def('🦯', () => line('M20 6q-8 0-8 8M20 6l24 52', '#f4f1ea', 4) + line('M38 46l4 8', '#d0473b', 4));
 def('🧑‍💼', () => person({cloth: '#2d4a6a', hold: box(42, 54, 14, 10, 4, '#8a5a3a')}));
 /* ---------- الرسم والاستبدال في الصفحة ---------- */
+/* حركة كل رسم حسب طبيعته: موشن جرافيك داخل الشرح */
+const MOT = {};
+const mv = (cls, keys) => keys.split(' ').forEach(k => MOT[k.replace(/\uFE0F/g, '')] = cls);
+mv('m-spin', '☀️ ⚙️ 🎡 🌀 🌪️ 🧶');
+mv('m-beat', '❤️ 💓 💞 💝 💚 🫀 🫁 💡 🔔 ⭐ 🌟 ★ ✨ 💫 🏅 🏆');
+mv('m-grow', '🌱 🪴 🌳 🌲 🌴 🌾 🌸 🌷 🌻 🌹 🌼 🌵 🍄 🎋 🪷');
+mv('m-flick', '🔥 ♨️ 🕯️ 🌋 ⚡');
+mv('m-drop', '💧 🌧️ ☔ ❄️ 🫗 🚰');
+mv('m-drift', '☁️ 🌤️ 🌫️ 🌁 🌬️ 💨 🌊 🫧 🎈 🪁');
+mv('m-fly', '🐦 🕊️ 🦅 🦋 🐝 ✈️ 🚁 🚀 🦜 🪶');
+mv('m-swim', '🐟 🐠 🐋 🐬 🦈 🐙 ⛵ 🚢 🛶 🦆');
+mv('m-roll', '🚗 🚙 🚕 🚌 🚚 🚛 🚑 🚲 🚂 🚆 ⚽ 🚴 🏃 🚶');
+mv('m-walk', '🐄 🐮 🐂 🐑 🐐 🐪 🐫 🫏 🐎 🦌 🐘 🦁 🐯 🐻 🐺 🦊 🐕 🐈 🐱 🐇 🐭 🐿️ 🐒 🦘 🐢 🐍 🦎 🐊 🐔 🐓 🐥 🐤 🐜 🐞 🪲 🦗 🐧 🦀 🐸');
+mv('m-wave', '✋ 🖐️ 👋 🤲 🙏 ☝️ 👏 🙋 🙌 🤝 💪');
+mv('m-push', '➡️ ⬅️ ⬆️ ⬇️ ➡ ⬅ ⬆ ⬇ 🔁 🔄 ♻️ 🔀');
+mv('m-tick', '⏱️ ⏰ 🕐 ⌛ 🧭 ⚖️ 🌡️');
+mv('m-pop', '✓ ✅ ✔ ✗ ❌ ✕ ✖ 🚫 ⛔ ❓ ⚠️');
+mv('m-look', '👁️ 👀 🔍 🔎 🔬 🔭 🧲');
+mv('m-bob', '🌙 🌕 🌍 🪐 🌑 🌒 🌓');
+
 const EMO = /(\p{RI}\p{RI}|\p{Extended_Pictographic}(️|‍\p{Extended_Pictographic}️?)*|[✓✗★☆❚⛶])/gu;
 const HAS = new RegExp(EMO.source, 'u');
 const cache = new Map();
@@ -457,7 +477,7 @@ const svgOf = k => { const key = k.replace(/️/g, ''); if (cache.has(key)) retu
   let f = P[k] || P[key] || P[key + '️'] || P[[...key][0]] || P[[...key][0] + '️'];
   G.length = 0; uid = 0;
   const body = f ? f(k) : P['★']();
-  const s = `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true">${G.length ? `<defs>${G.join('')}</defs>` : ''}${body}</svg>`;
+  const s = `<svg class="pic ${MOT[key] || MOT[[...key][0]] || ''}" viewBox="0 0 64 64" aria-hidden="true">${G.length ? `<defs>${G.join('')}</defs>` : ''}${body}</svg>`;
   /* معرّفات التدرّج فريدة لكل نسخة */
   cache.set(key, s); return s; };
 let n = 0;
@@ -488,6 +508,41 @@ svg.pic{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;ov
 @keyframes pic-in{from{opacity:0;transform:translateY(30px) scale(.6)}}
 @keyframes pic-bob{50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.xbig>span{animation:none}}
+.xbig svg.pic{transform-box:fill-box;transform-origin:50% 90%}
+.xbig svg.m-spin>*:not(defs){transform-origin:32px 32px;animation:m-spin 14s linear infinite}
+.xbig svg.m-beat{animation:m-beat 1.1s ease-in-out infinite}
+.xbig svg.m-grow{transform-origin:50% 95%;animation:m-grow 3.6s cubic-bezier(.3,1.4,.5,1) infinite}
+.xbig svg.m-flick{transform-origin:50% 95%;animation:m-flick .5s ease-in-out infinite alternate}
+.xbig svg.m-drop{animation:m-drop 1.8s ease-in infinite}
+.xbig svg.m-drift{animation:m-drift 5s ease-in-out infinite}
+.xbig svg.m-fly{animation:m-fly 3.2s ease-in-out infinite}
+.xbig svg.m-swim{animation:m-swim 3.6s ease-in-out infinite}
+.xbig svg.m-roll{animation:m-roll 3s ease-in-out infinite}
+.xbig svg.m-walk{animation:m-walk 1.6s ease-in-out infinite}
+.xbig svg.m-wave{transform-origin:50% 100%;animation:m-wave 1.4s ease-in-out infinite}
+.xbig svg.m-push{animation:m-push 1.4s ease-in-out infinite}
+.xbig svg.m-tick{animation:m-tick 2s steps(2) infinite}
+.xbig svg.m-pop{animation:m-pop 1.6s cubic-bezier(.3,1.6,.5,1) infinite}
+.xbig svg.m-look{animation:m-look 4s ease-in-out infinite}
+.xbig svg.m-bob{animation:m-bob 6s ease-in-out infinite}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+@keyframes m-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.97)}45%{transform:scale(1.07)}}
+@keyframes m-grow{0%{transform:scaleY(.25) scaleX(.6);opacity:.4}35%,85%{transform:none;opacity:1}100%{transform:none}}
+@keyframes m-flick{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(1.05,1.1) skewX(3deg)}}
+@keyframes m-drop{0%{transform:translateY(-30px);opacity:0}20%{opacity:1}80%{transform:translateY(14px);opacity:1}100%{transform:translateY(20px) scaleY(.6);opacity:0}}
+@keyframes m-drift{50%{transform:translateX(16px)}}
+@keyframes m-fly{0%,100%{transform:translate(-14px,4px) rotate(-4deg)}50%{transform:translate(14px,-16px) rotate(4deg)}}
+@keyframes m-swim{0%,100%{transform:translateX(-14px) rotate(-3deg)}50%{transform:translateX(14px) rotate(3deg)}}
+@keyframes m-roll{0%,100%{transform:translateX(-22px)}50%{transform:translateX(22px)}}
+@keyframes m-walk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-2deg)}75%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes m-wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@keyframes m-push{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+@keyframes m-tick{50%{transform:rotate(4deg)}}
+@keyframes m-pop{0%{transform:scale(.6)}30%,100%{transform:scale(1)}}
+@keyframes m-look{0%,100%{transform:translateX(0)}30%{transform:translateX(-8px) rotate(-4deg)}60%{transform:translateX(8px) rotate(4deg)}}
+@keyframes m-bob{50%{transform:translateY(-10px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.xbig svg.pic,.xbig svg.pic>*{animation:none!important}}
+
 button svg.pic,.btn svg.pic{width:1.3em;height:1.3em}
 </style>`);
 if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
