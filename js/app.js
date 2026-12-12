@@ -418,7 +418,7 @@ S.ui.three = (el, build, {hint = 'اسحب لتدوير المجسم · قرّب
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 200);
     scene.add(new THREE.HemisphereLight(0xfff4dd, 0x30454a, .9));
     const sun = new THREE.DirectionalLight(0xffffff, .8); sun.position.set(6, 10, 4); scene.add(sun);
-    const root = new THREE.Group(); scene.add(root); build(THREE, root);
+    const root = new THREE.Group(); scene.add(root); const built = build(THREE, root);
     let yaw = .6, pitch = .38, d = dist, spin = true, alive = true;
     const size = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(size); ro.observe(box); size();
@@ -439,6 +439,7 @@ S.ui.three = (el, build, {hint = 'اسحب لتدوير المجسم · قرّب
     const loop = () => {
       if (!alive) return;
       if (spin) yaw += .004;
+      built?.tick?.(performance.now() / 1000);
       cam.position.set(Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d + 1, Math.cos(yaw) * Math.cos(pitch) * d);
       cam.lookAt(0, 1, 0); r.render(scene, cam); requestAnimationFrame(loop);
     };

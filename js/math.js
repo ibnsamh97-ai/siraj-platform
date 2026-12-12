@@ -98,10 +98,11 @@ S.ui.place = (el, {max = 99, done} = {}) => rounds(el, 5, (box, next) => {
 }, done);
 
 /* 9. clock: drag the hand to the asked hour */
-S.ui.clock = (el, {half = false, done} = {}) => rounds(el, 4, (box, next) => {
-  const h = R(1, 12), m = half && R(0, 1) ? 30 : 0;
+S.ui.clock = (el, {half = false, quarter = false, done} = {}) => rounds(el, 4, (box, next) => {
+  if (quarter) half = true;
+  const h = R(1, 12), m = quarter ? [0, 15, 30, 45][R(0, 3)] : half && R(0, 1) ? 30 : 0;
   let hh = 12, mm = 0;
-  box.innerHTML = `<h3>اِضبطِ الساعةَ على: <b class="big" style="direction:ltr;display:inline-block">${ar(h)}:${m ? "٣٠" : "٠٠"}</b> <small class="note">(اسحبِ العقربَ القصير${half ? '، والطويلَ للدقائق' : ''})</small></h3>
+  box.innerHTML = `<h3>اِضبطِ الساعةَ على: <b class="big" style="direction:ltr;display:inline-block">${ar(h)}:${ar(String(m).padStart(2, "0"))}</b> <small class="note">(اسحبِ العقربَ القصير${half ? '، والطويلَ للدقائق' : ''})</small></h3>
   <svg class="clock" viewBox="0 0 300 300"><circle cx="150" cy="150" r="140" fill="#fff" stroke="#0E4D4F" stroke-width="8"/>${Array.from({length: 12}, (_, i) => { const a = (i + 1) * Math.PI / 6; return `<text x="${150 + 112 * Math.sin(a)}" y="${160 - 112 * Math.cos(a)}" font-size="26" font-weight="700" text-anchor="middle" font-family="Noto Kufi Arabic">${ar(i + 1)}</text>`; }).join('')}
   <line id="mh" x1="150" y1="150" x2="150" y2="40" stroke="#2B9C9E" stroke-width="8" stroke-linecap="round"/><line id="hh" x1="150" y1="150" x2="150" y2="80" stroke="#C4572E" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#14302F"/></svg><button class="btn gold" id="ck">تحقّق</button>`;
   const svg = $('svg', box), H = $('#hh', svg), M = $('#mh', svg);
@@ -109,10 +110,10 @@ S.ui.clock = (el, {half = false, done} = {}) => rounds(el, 4, (box, next) => {
   let which;
   svg.onpointerdown = e => { which = half && e.target.id === 'mh' ? 'm' : 'h'; svg.setPointerCapture(e.pointerId); };
   svg.onpointermove = e => { if (!which) return; const r = svg.getBoundingClientRect(); const a = Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)); const t = (a < 0 ? a + 2 * Math.PI : a) / (2 * Math.PI);
-    if (which === 'h') hh = Math.round(t * 12) || 12; else mm = Math.round(t * 2) % 2 ? 30 : 0; draw(); };
+    if (which === 'h') hh = Math.round(t * 12) || 12; else mm = quarter ? (Math.round(t * 4) % 4) * 15 : Math.round(t * 2) % 2 ? 30 : 0; draw(); };
   svg.onpointerup = () => { which = null; };
   draw();
-  $('#ck', box).onclick = () => { const ok = hh === h && mm === m; $('#ck', box).textContent = ok ? 'صحيح ✓' : 'ليس بعد، حاول'; if (ok) S.say(`الساعة ${h}${m ? ' والنصف' : ''}`); next(ok); };
+  $('#ck', box).onclick = () => { const ok = hh === h && mm === m; $('#ck', box).textContent = ok ? 'صحيح ✓' : 'ليس بعد، حاول'; if (ok) S.say(m === 45 ? `الساعة ${h % 12 + 1} إلا ربعاً` : `الساعة ${h}${['', ' والربع', ' والنصف'][m / 15]}`); next(ok); };
 }, done);
 
 /* 10. 3D solids (three.js via S.ui.three) */
@@ -152,4 +153,5 @@ S.ui.classify = (el, {done} = {}) => rounds(el, 5, (box, next) => {
   box.innerHTML = `<h3>أيُّ شيءٍ لا ينتمي إلى المجموعة؟</h3>`;
   choices(box, odd, set, next, x => `<span style="font-size:56px">${x}</span>`);
 }, done);
+S.math.rounds = rounds; S.math.choices = choices; S.math.stars = stars;
 })();
