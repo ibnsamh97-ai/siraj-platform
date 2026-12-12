@@ -166,3 +166,38 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 @media(prefers-reduced-motion:reduce){.scene *{animation:none!important}}
 </style>`);
 })();
+/* ---------- صور الكتاب الحقيقية تتحرّك ---------- */
+(() => {
+const S = window.SIRAJ;
+let REG = null; fetch('assets/regions.json').then(r => r.json()).then(j => REG = j).catch(() => REG = {});
+const cuts = () => { const out = []; (S.curPages || []).forEach(u => { const key = (u.match(/pages\/(.+)\.webp/) || [])[1]; (REG?.[key] || []).forEach(b => out.push([u, b])); }); return out; };
+const MOVES = ['kb-in', 'kb-pan', 'kb-out', 'kb-up'];
+const bookCut = ([u, [x, y, w, h]], i) => { const pad = .03; x = Math.max(0, x - pad); y = Math.max(0, y - pad * .7); w = Math.min(1 - x, w + pad * 2); h = Math.min(1 - y, h + pad * 1.4);
+  const ar = (w * 760) / (h * 1073);
+  return `<div class="bookcut ${MOVES[i % 4]}" style="aspect-ratio:${ar.toFixed(3)}"><img src="${u}" alt="" draggable="false" style="width:${(100 / w).toFixed(2)}%;left:${(-x / w * 100).toFixed(2)}%;top:${(-y / h * 100).toFixed(2)}%"><i class="bc-shine"></i></div>`; };
+S.visual = (pic, t, k, scenes) => {
+  const list = cuts(), sn = S.sceneFor?.(t), prev = k > 0 && S.sceneFor?.(scenes[k - 1][1]);
+  const useScene = sn && sn !== prev && (!list.length || k % 2 === 1);
+  if (useScene) return S.scene(sn);
+  if (list.length) return bookCut(list[k % list.length], k);
+  if (sn) return S.scene(sn);
+  return pic;
+};
+document.head.insertAdjacentHTML('beforeend', `<style>
+.bookcut{position:relative;overflow:hidden;width:min(100%,760px);max-height:min(56vh,520px);margin:0 auto;border-radius:22px;border:1px solid #e6dcc8;box-shadow:0 16px 34px -20px rgba(45,42,38,.45);background:#fff}
+.bookcut img{position:absolute;max-width:none;height:auto;transform-origin:50% 50%;user-select:none}
+.bookcut.kb-in img{animation:kb-in 12s ease-in-out infinite alternate}
+.bookcut.kb-pan img{animation:kb-pan 14s ease-in-out infinite alternate}
+.bookcut.kb-out img{animation:kb-out 12s ease-in-out infinite alternate}
+.bookcut.kb-up img{animation:kb-up 13s ease-in-out infinite alternate}
+.bookcut .bc-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);animation:bc-shine 6s ease-in-out 1s infinite}
+.bookcut{animation:bc-in .8s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes bc-in{from{opacity:0;transform:scale(.92) translateY(14px)}}
+@keyframes kb-in{from{transform:scale(1)}to{transform:scale(1.14) translate(-2%,-1%)}}
+@keyframes kb-out{from{transform:scale(1.16) translate(2%,1%)}to{transform:scale(1)}}
+@keyframes kb-pan{from{transform:scale(1.1) translate(3%,0)}to{transform:scale(1.1) translate(-3%,0)}}
+@keyframes kb-up{from{transform:scale(1.1) translate(0,3%)}to{transform:scale(1.12) translate(0,-3%)}}
+@keyframes bc-shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.bookcut img,.bookcut .bc-shine{animation:none}}
+</style>`);
+})();

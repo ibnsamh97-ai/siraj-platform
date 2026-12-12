@@ -219,6 +219,10 @@ function lesson(n, k, i) {
     </div>`);
   store.set('last:' + (me ? me.id : 'guest'), {h: `g${n}-${k}-${i}`, key: key + '-' + i, at: Date.now()});
   const stage = $('#stage');
+  /* صفحات الدرس: تُستعمل صورها الحقيقية في الشرح المتحرك */
+  try { const tmp = document.createElement('div'); L.steps[0].render(tmp, {done() {}}); const base = tmp.querySelector('img')?.getAttribute('src') || '';
+    const ns = [...tmp.querySelectorAll('[data-n]')].map(b => +b.dataset.n); const n0 = +(base.match(/(\d+)\.webp/) || [])[1];
+    S.curPages = base ? (ns.length ? ns : [n0]).filter(Boolean).map(x => base.replace(/\d+\.webp$/, x + '.webp')) : []; stopAudio(); } catch (e) { S.curPages = []; }
   const ctx = {done: stars => mark(key + '-' + i, stars)};
   const show = j => {
     stopAudio(); S.cleanup?.(); S.cleanup = null;

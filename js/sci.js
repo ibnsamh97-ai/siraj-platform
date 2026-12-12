@@ -16,7 +16,7 @@ S.ui.explain = (el, scenes) => {
   let k = 0;
   const show = () => {
     const [pic, t] = scenes[k];
-    const p = $('.xpl-pic', el); const sn = S.sceneFor?.(t); const prev = k > 0 && S.sceneFor?.(scenes[k - 1][1]); p.innerHTML = sn && sn !== prev && /xbig/.test(pic) ? S.scene(sn) : pic; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
+    const p = $('.xpl-pic', el); p.innerHTML = S.visual ? S.visual(pic, t, k, scenes) : pic; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
     $('.xpl-t', el).textContent = t; say(t);
     el.querySelectorAll('.xpl-dots i').forEach((d, i) => d.classList.toggle('on', i <= k));
     $('#xp', el).disabled = k === 0; $('#xn', el).disabled = k === scenes.length - 1;
