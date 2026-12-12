@@ -265,7 +265,7 @@ S.ui.surah = (el, s, opts = {}) => {
   el.innerHTML = `<div class="mushaf ${opts.hide ? 'hide' : ''}">
       <div class="sname">سورة ${s.name}</div>
       ${s.n !== 1 ? '<div class="basm ay" data-a="0">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' : ''}
-      <div class="ayat">${s.ayat.map((a, j) => `<span class="ay" data-a="${j + 1}">${words(a)}</span><span class="num">${ar(j + 1)}</span> `).join('')}</div>
+      <div class="ayat">${s.ayat.map((a, j) => `<span class="ay" data-a="${j + 1}">${words(a)}</span><span class="num">${ar(j + (s.from || 1))}</span> `).join('')}</div>
     </div>
     <div class="player">
       <button class="btn gold" id="pl">▶ استمع للسورة</button>
@@ -280,7 +280,7 @@ S.ui.surah = (el, s, opts = {}) => {
   const playOne = (a, after) => {
     hl(a);
     if (opts.hide && a) el.querySelectorAll(`.ay[data-a="${a}"] .w`).forEach(w => w.classList.add('shown'));
-    audio.src = a === 0 ? `assets/audio/${reciter}/001001.mp3` : file(s.n, a);
+    audio.src = a === 0 ? `assets/audio/${reciter}/001001.mp3` : file(s.n, a + (s.from || 1) - 1);
     audio.onended = after; audio.play().catch(() => { playing = false; pl.textContent = '▶ استمع للسورة'; });
   };
   const run = () => {
