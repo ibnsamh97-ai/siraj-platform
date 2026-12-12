@@ -25,8 +25,8 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .lab-water{fill:#4f9fd6;opacity:.30}
 .lab-water-top{fill:#8cc4ea;opacity:.45}
 .lab-water-line{fill:none;stroke:#2f7fb8;stroke-width:.8;opacity:.8}
-.lab-glass{fill:#cfe6f2;opacity:.16}
-.lab-glass-edge{fill:none;stroke:#7fa9bf;stroke-width:.7;opacity:.9}
+.lab-glass{fill:#bfe0f0;opacity:.3}
+.lab-glass-edge{fill:none;stroke:#2f6f8f;stroke-width:1.4;opacity:.95}
 .lab-glass-shine{fill:none;stroke:#fff;stroke-width:2.2;opacity:.75;stroke-linecap:round}
 .lab-wood>.iso-top{fill:#e4b77c}.lab-wood>.iso-shade{fill:#c8935a}.lab-wood>.iso-fill{fill:#d7a46a}
 .lab-cork>.iso-top{fill:#d9b98c}.lab-cork>.iso-shade{fill:#b9956a}.lab-cork>.iso-fill{fill:#c9a77b}
@@ -39,6 +39,13 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .lab-merc{stroke:#d9412b;stroke-width:2.2;stroke-linecap:round}
 .lab-bubble{fill:#fff;stroke:#7fb4d6;stroke-width:.5;opacity:.85}
 .lab-steam{fill:none;stroke:#9aa7ad;stroke-width:3;stroke-linecap:round;opacity:.0}
+.lab.iso,.lab.iso[data-theme="light"]{--anatomy-card:linear-gradient(180deg,#dcebef 0%,#c9dde3 100%);--anatomy-paper:#e3c79a;--anatomy-face:#eed6ad;--anatomy-top:#f7e6c6;
+ --anatomy-shade-0:#9a6f40;--anatomy-shade-1:#b4854f;--anatomy-shade-2:#c99a62;--anatomy-shade-3:#dcb27a;--anatomy-lit-top:#fff4dc;--anatomy-lit-shade:#e2c28e;
+ --anatomy-hi:#3a2410;--anatomy-mid:#6e4a26;--anatomy-lo:#9a7448;--anatomy-faint:#b9946a;--anatomy-halo:#24414a;--anatomy-halo-opacity:.45;--anatomy-dot:#1d3238;
+ --anatomy-strong:#0E4D4F;--anatomy-muted:#3f5a62;--anatomy-weight:1px}
+.lab .iso-plate{background:linear-gradient(180deg,#dcebef 0%,#c4d9df 100%)!important;border:1px solid #9fbcc4}
+.lab .lab-ctl button{background:#0E4D4F;color:#fff;border-color:#0E4D4F;font-weight:700}
+.lab .lab-ctl label{font-weight:700;color:#0E4D4F}
 </style>`);
 
 /* بطاقة الجهاز: رقم ‹مختبر›، عنوان، تلميح، قراءة حيّة */
