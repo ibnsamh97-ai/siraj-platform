@@ -590,3 +590,8 @@ h1{font-size:clamp(22px,7vw,36px)}
 
 .dock .dk{display:none}@media(max-width:700px){.dock .dk{display:block}}
 @media(max-width:700px){main{padding-bottom:84px}}
+/* بطاقات بصور الكتاب الحقيقية */
+.card .pic.real{height:220px;padding:0;overflow:hidden;background:#fff}
+.card .pic.real img{width:100%;height:100%;object-fit:contain;transition:transform 6s ease}
+.card:hover .pic.real img,.card.open .pic.real img{transform:scale(1.08)}
+.card:has(.pic.real) .cap{font-family:var(--fq);font-weight:400;font-size:calc(40px*var(--fs));line-height:1.6;padding:10px 14px 16px;border-top:3px double var(--gold)}

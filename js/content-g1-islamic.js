@@ -117,7 +117,7 @@ S.content['1-islamic'] = {
   2: {steps: [
     {name: 'بطاقات الهويّة', render: el => {
       el.innerHTML = `<p class="note center" style="margin-top:0">اضغط على البطاقة لتكمل الجملة وتقرأ شرحها.</p><div class="cards">${identity.map(([a, b, p, more]) =>
-        `<button class="card"><div class="pic">${pic[p]}</div><div class="cap">${a} <em>${b}</em></div><div class="more">${more}</div></button>`).join('')}</div>`;
+        `<button class="card"><div class="pic real"><img src="assets/img/g1-islamic/${p}.webp" alt="" loading="lazy"></div><div class="cap">${a} <em>${b}</em></div><div class="more">${more}</div></button>`).join('')}</div>`;
       el.querySelectorAll('.card').forEach((c, i) => c.onclick = () => { c.classList.toggle('open'); if (c.classList.contains('open')) S.say?.(identity[i][0] + ' ' + identity[i][1] + '. ' + identity[i][3]); });
     }},
     {name: 'الكعبة المشرّفة', render: el => {
