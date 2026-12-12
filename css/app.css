@@ -387,3 +387,38 @@ body.board main{max-width:none}
 .track span{position:absolute;left:calc(var(--p)*(100% - 44px));transition:left .6s cubic-bezier(.3,1.4,.5,1);font-size:34px}
 .track{justify-content:flex-end}
 .m-bub:empty{display:none}
+
+/* ===== الهاتف ===== */
+html,body{overflow-x:hidden}
+img,svg,canvas,video{max-width:100%}
+@media(max-width:600px){
+.top{gap:8px;padding:8px 10px}
+.top .home svg{width:32px;height:32px}
+.top .home span{font-size:20px}
+.crumbs{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;font-size:12px;min-width:0}
+.crumbs>*:not(:last-child){display:none}
+.crumbs>*:last-child{overflow:hidden;text-overflow:ellipsis}
+.top button{padding:6px 8px;font-size:13px;min-height:36px}
+.steps,.ptabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:4px}
+.steps::-webkit-scrollbar,.ptabs::-webkit-scrollbar{display:none}
+.steps button,.ptabs button{flex:0 0 auto;padding:8px 14px;min-height:40px;font-size:14px}
+.anz-w{font-size:clamp(48px,16vw,110px)}
+.mq .big,.big{font-size:clamp(36px,11vw,64px)}
+.hunt{grid-template-columns:repeat(4,1fr);gap:8px}
+.slots{gap:6px}.slots span{width:clamp(48px,15vw,110px);height:clamp(54px,17vw,120px);font-size:clamp(32px,10vw,70px)}
+.tiles2{gap:6px}.tiles2 button{width:clamp(48px,15vw,100px);height:clamp(48px,15vw,100px);font-size:clamp(30px,9vw,60px)}
+.tframe{grid-template-columns:repeat(5,minmax(0,56px));gap:5px}
+.tframe.two{grid-template-columns:repeat(5,minmax(0,56px))}
+.mascot{width:60px;inset-inline-start:8px}
+.dock{top:auto;bottom:8px;transform:none;inset-inline-end:8px;grid-auto-flow:column;padding:5px;gap:4px;border-radius:14px}
+.dock button{width:40px;height:40px;font-size:16px}
+.tpanel{inset-inline:6px!important;width:auto!important;max-width:none!important}
+main,.page,.wrap{padding-inline:10px}
+h1{font-size:clamp(22px,7vw,36px)}
+}
+@media(max-width:600px){
+.top .who,#tb{display:none}
+.top .tools{display:flex;gap:4px;flex-shrink:0}
+.top .xp{font-size:12px;padding:4px 8px;white-space:nowrap;flex-shrink:0}
+.top .home span{display:none}
+}
