@@ -67,7 +67,7 @@ addEventListener('siraj:shell', () => {
     if (location.hash === '#home' || location.hash === '') {
       const got = st.get('b:' + u.id, []);
       ($('.welcome') || $('main'))?.insertAdjacentHTML($('.welcome') ? 'afterend' : 'beforeend', `<h2 class="sec">أوسمتي</h2><div class="badges">${BADGES.map(([k, ic, n]) => `<div class="bdg ${got.includes(k) ? 'on' : ''}"><b>${ic}</b><span>${n}</span></div>`).join('')}</div>
-        <div class="lvl"><span>المستوى ${ar(s.level)}</span><div class="bar"><i style="width:${s.xp % 100}%"></i></div><small>${ar(100 - s.xp % 100)} نقطة للمستوى التالي</small></div>`);
+        <div class="lvl"><span>المستوى ${ar(s.level)}</span><div class="pbar"><i style="width:${s.xp % 100}%"></i></div><small>${ar(100 - s.xp % 100)} نقطة للمستوى التالي</small></div>`);
     }
     usage(u);
   }

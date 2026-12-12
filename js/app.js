@@ -164,7 +164,7 @@ function homeParent() {
     const done = ready.filter(l => p[l.key]), weak = ready.filter(l => p[l.key] === 1), todo = ready.filter(l => !p[l.key]);
     const lastT = Math.max(0, ...Object.values(t));
     return `<article class="kid"><header><h3>${esc(k.name)}</h3><span class="tag">الصف ${gradeName(k.grade || 1)} · آخر نشاط: ${lastT ? ago(lastT) : 'لم يبدأ بعد'}</span></header>
-      <div class="kbar"><div class="bar"><i style="width:${ready.length ? done.length / ready.length * 100 : 0}%"></i></div><b>${ar(done.length)} / ${ar(ready.length)}</b></div>
+      <div class="kbar"><div class="pbar"><i style="width:${ready.length ? done.length / ready.length * 100 : 0}%"></i></div><b>${ar(done.length)} / ${ar(ready.length)}</b></div>
       <div class="cols"><div><h4>أنجز</h4>${done.map(l => `<p>${l.t} <span class="stars">${'★'.repeat(p[l.key])}</span></p>`).join('') || '<p class="note">لا شيء بعد</p>'}</div>
       <div><h4>يحتاج مراجعة</h4>${weak.map(l => `<p>${l.t}</p>`).join('') || '<p class="note">لا شيء، أحسن!</p>'}</div>
       <div><h4>التالي</h4>${todo.slice(0, 3).map(l => `<p><a href="#${l.h}">${l.t}</a></p>`).join('') || '<p class="note">أكمل كل الدروس الجاهزة</p>'}</div></div></article>`;
@@ -185,9 +185,9 @@ function grade(n) {
       const sub = S.subjects[k], key = n + '-' + k, ls = S.lessons[key] || [], built = S.content[key] ? Object.keys(S.content[key]).length : 0;
       const done = ls.filter((_, i) => p[key + '-' + (i + 1)]).length;
       return `<button class="book" style="--c:${sub.color}" onclick="location.hash='g${n}-${k}'">
-        <div class="cover">${pat}<h3>${sub.short}</h3></div>
+        <div class="cover">${S.art ? S.art("cov-" + k) : pat}<h3>${sub.short}</h3><i class="spine"></i><i class="edge"></i></div>
         <div class="meta"><b>${sub.name}</b><span class="tag ${built ? 'on' : ''}">${built ? ar(built) + ' دروس تفاعلية جاهزة' : 'قيد الإعداد'} · ${ar(pages)} صفحة</span>
-        ${ls.length ? `<div class="bar"><i style="width:${done / ls.length * 100}%"></i></div>` : ''}</div></button>`;
+        ${ls.length ? `<div class="pbar"><i style="width:${done / ls.length * 100}%"></i></div>` : ''}</div></button>`;
     }).join('')}</div>`);
 }
 

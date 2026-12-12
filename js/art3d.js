@@ -117,6 +117,37 @@ A.akhawat = p => { const a = {hijab: '#1f8a7c', hjL: '#6fd2c4'}, b = {hijab: '#8
    <g class="a-twinkle" fill="#f2c14e">${[[60,60],[340,70],[320,180],[70,190]].map(([x,y],i) => `<path d="M${x} ${y - 8}l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" style="--d:${i * .5}s"/>`).join('')}</g>`,
    `<rect width="400" height="300" fill="url(#${p}bg)"/><circle cx="200" cy="150" r="130" fill="#fff" opacity=".4"/>`); };
 
+/* أغلفة الكتب: رسم مجسّم لكل مادة فوق لون الكتاب */
+const CV = (p, body, defs = '') => `<svg class="art3d cov" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>${base(p)}${defs}<radialGradient id="${p}lt" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>
+  <g opacity=".12" fill="none" stroke="#fff" stroke-width="2">${Array.from({length: 6}, (_, i) => `<path d="M${i * 80} 0l40 40-40 40-40-40z"/><path d="M${i * 80 + 40} 260l40 40-40 40-40-40z"/>`).join('')}</g>${body}<rect width="400" height="300" fill="url(#${p}lt)"/></svg>`;
+A['cov-islamic'] = p => CV(p, `<g class="a-glow"><circle cx="200" cy="150" r="110" fill="#ffe9a6" opacity=".22"/></g>${ground(p, 200, 250, 120, 14, .45)}
+  <path d="M110 250l90-56 90 56" stroke="#7a4a20" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <g class="a-float"><path d="M70 196l130 26 130-26-6-12-124 26-124-26z" fill="url(#${p}cv)"/><path d="M80 186q60-44 120-8v46q-60-36-120 8z" fill="url(#${p}pg2)"/><path d="M320 186q-60-44-120-8v46q60-36 120 8z" fill="url(#${p}pg)"/>
+  <path d="M80 186q60-44 120-8M320 186q-60-44-120-8" stroke="#e6b84a" stroke-width="3" fill="none"/><g stroke="#8a7350" stroke-width="2.2" opacity=".5">${[0,1,2].map(i => `<path d="M${96} ${190 - i * 10}q46-24 92-6"/><path d="M${304} ${190 - i * 10}q-46-24 -92-6"/>`).join('')}</g></g>
+  <g class="a-rays" stroke="#ffe08a" stroke-width="4" stroke-linecap="round">${[-50,-25,0,25,50].map(a => { const r = a * Math.PI / 180; return `<path d="M${200 + Math.sin(r) * 70} ${140 - Math.cos(r) * 70}l${Math.sin(r) * 20} ${-Math.cos(r) * 20}"/>`; }).join('')}</g>`,
+  lin(p+'pg', '#fffdf6', '#e9dcc0', 1, 0) + lin(p+'pg2', '#e9dcc0', '#fffdf6', 1, 0) + lin(p+'cv', '#2a9a68', '#0c4d32'));
+A['cov-reading'] = p => CV(p, `${ground(p, 200, 262, 130, 14, .4)}
+  ${[['أ', 90, 120, '#f2c14e', '#c4852a'], ['ب', 200, 90, '#5fc0e8', '#1f7fb0'], ['ت', 310, 130, '#f28a8a', '#c0423f']].map(([l, x, y, a, b], i) => `<g class="a-float" style="animation-delay:${i * .5}s"><rect x="${x - 46}" y="${y + 8}" width="92" height="92" rx="20" fill="#000" opacity=".18"/><rect x="${x - 46}" y="${y}" width="92" height="92" rx="20" fill="url(#${p}b${i})"/><rect x="${x - 40}" y="${y + 6}" width="80" height="24" rx="12" fill="#fff" opacity=".25"/><text x="${x}" y="${y + 66}" font-size="62" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Baloo Bhaijaan 2','Noto Kufi Arabic',sans-serif">${l}</text></g>`).join('')}`,
+  [['#f2c14e', '#c4852a'], ['#5fc0e8', '#1f7fb0'], ['#f28a8a', '#c0423f']].map(([a, b], i) => lin(p+'b'+i, a, b)).join(''));
+A['cov-grammar'] = p => CV(p, `${ground(p, 200, 262, 130, 14, .4)}<g class="a-float"><rect x="70" y="96" width="260" height="120" rx="24" fill="#000" opacity=".18" transform="translate(0 8)"/><rect x="70" y="96" width="260" height="120" rx="24" fill="#fffdf6"/>
+  <text x="200" y="176" font-size="58" font-weight="800" text-anchor="middle" fill="#24578C" font-family="'Baloo Bhaijaan 2','Noto Kufi Arabic',sans-serif">كَتَبَ</text>
+  ${[[150, '#e8545a'], [200, '#2b9c9e'], [250, '#f2c14e']].map(([x, c], i) => `<circle class="a-twinkle" style="--d:${i * .4}s" cx="${x}" cy="120" r="8" fill="${c}"/>`).join('')}</g>`);
+A['cov-math'] = p => CV(p, `${ground(p, 200, 262, 140, 14, .4)}
+  <g class="a-float"><rect x="60" y="150" width="90" height="90" rx="16" fill="url(#${p}m0)"/><rect x="66" y="156" width="78" height="20" rx="10" fill="#fff" opacity=".3"/><text x="105" y="218" font-size="56" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Baloo Bhaijaan 2',sans-serif">٣</text></g>
+  <g class="a-float" style="animation-delay:.5s"><circle cx="210" cy="120" r="52" fill="url(#${p}m1)"/><ellipse cx="192" cy="100" rx="16" ry="10" fill="#fff" opacity=".45"/><text x="210" y="142" font-size="58" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">+</text></g>
+  <g class="a-float" style="animation-delay:1s"><path d="M310 140l52 96h-104z" fill="url(#${p}m2)"/><text x="310" y="222" font-size="50" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Baloo Bhaijaan 2',sans-serif">٧</text></g>`,
+  lin(p+'m0', '#ffb36b', '#d9541a') + rad(p+'m1', '#8fe0f0', '#1f86b0') + lin(p+'m2', '#a8e07a', '#3a8a2a'));
+A['cov-science'] = p => CV(p, `${ground(p, 200, 262, 130, 14, .45)}
+  <g><path d="M170 80h60v20h-6v50l52 90q6 14-10 16h-132q-16-2-10-16l52-90v-50h-6z" fill="url(#${p}gl)" opacity=".9"/><path d="M148 196h104l26 44q6 14-10 16h-136q-16-2-10-16z" fill="url(#${p}lq)"/>
+  ${[0,1,2,3].map(i => `<circle class="sc-up" style="animation:a-bub 2.4s ${i * .5}s ease-in infinite" cx="${182 + i * 12}" cy="${226 - i * 4}" r="${5 + i % 2 * 2}" fill="#fff" opacity=".8"/>`).join('')}<path d="M182 104v46" stroke="#fff" stroke-width="5" opacity=".55" stroke-linecap="round"/></g>
+  <g class="a-sway" style="transform-origin:320px 250px"><path d="M320 250v-70" stroke="#2f7d35" stroke-width="6"/><ellipse cx="300" cy="190" rx="26" ry="12" fill="url(#${p}lf)" transform="rotate(-30 300 190)"/><ellipse cx="340" cy="174" rx="26" ry="12" fill="url(#${p}lf)" transform="rotate(30 340 174)"/></g>
+  <g class="a-sun"><circle cx="80" cy="80" r="28" fill="url(#${p}sn)"/></g>`,
+  lin(p+'gl', '#ffffff', '#cfe8f2', 1, 0) + lin(p+'lq', '#7ff0c0', '#14a06a') + rad(p+'lf', '#9be07a', '#2f7d35') + rad(p+'sn', '#fffbe2', '#f2a020'));
+A['cov-social'] = p => CV(p, `${ground(p, 200, 266, 120, 14, .45)}<path d="M200 230v26M168 258h64" stroke="#7a4a20" stroke-width="10" stroke-linecap="round"/><path d="M118 150a82 82 0 0 0 164 0" fill="none" stroke="#c9962c" stroke-width="8"/>
+  <g class="a-spin" style="transform-origin:200px 150px"><circle cx="200" cy="150" r="70" fill="url(#${p}oc)"/><path d="M160 110q20-20 50-8q14 16-6 30q-26 6-20 30q-20 4-28-14q-6-22 4-38zM222 160q24-6 34 14q2 24-20 30q-12-14-14-44z" fill="url(#${p}ld)"/></g><ellipse cx="176" cy="116" rx="20" ry="12" fill="#fff" opacity=".35"/>`,
+  rad(p+'oc', '#8fd8ff', '#1f6fb0') + rad(p+'ld', '#a8e07a', '#3a8a2a'));
+A['cov-english'] = p => CV(p, `${ground(p, 200, 262, 140, 14, .4)}${[['A', 100, '#f2c14e', '#c4852a'], ['B', 200, '#f28a8a', '#c0423f'], ['C', 300, '#7fd8a0', '#2a8a5a']].map(([l, x, a, b], i) => `<g class="a-float" style="animation-delay:${i * .4}s"><rect x="${x - 44}" y="${118 + (i % 2) * -20}" width="88" height="88" rx="20" fill="${b}"/><rect x="${x - 44}" y="${110 + (i % 2) * -20}" width="88" height="88" rx="20" fill="${a}"/><text x="${x}" y="${174 + (i % 2) * -20}" font-size="60" font-weight="800" text-anchor="middle" fill="#fff" font-family="'Baloo 2',system-ui,sans-serif">${l}</text></g>`).join('')}`);
+
 S.art = name => A[name] ? A[name]('a' + (uid++) + '_') : '';
 S.artList = A;
 document.head.insertAdjacentHTML('beforeend', `<style>
@@ -142,6 +173,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 @keyframes a-tw{50%{opacity:.3}}@keyframes a-float{50%{transform:translateY(-6px)}}
 @keyframes a-orbit{to{transform:rotate(-360deg) }}@keyframes a-beat{15%{transform:scale(1.15)}30%{transform:scale(1)}}
 @keyframes a-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes a-wave{50%{transform:rotate(-12deg)}}
+@keyframes a-bub{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-110px);opacity:0}}.art3d .a-spin{animation:a-spin 20s linear infinite}@keyframes a-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.art3d *{animation:none!important}}
 </style>`);
 }
