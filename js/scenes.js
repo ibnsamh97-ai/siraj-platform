@@ -2,14 +2,14 @@
    يختار الشرح المتحرك المشهد المناسب من كلمات الجملة، ويعرضه بدل الرسوم المفردة. */
 (() => {
 const S = window.SIRAJ = window.SIRAJ || {};
-const W = 400, H = 240, INK = '#2d2a26', SW = `stroke="${INK}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
+const W = 400, H = 240, INK = '#2d2a26', SW = `stroke="${INK}" stroke-opacity=".16" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round"`;
 let k = 0; const id = p => p + (++k);
 const pic = (e, x, y, s, cls = '') => `<g class="${cls}" style="transform-origin:${x + s / 2}px ${y + s}px">${(S.pic ? S.pic(e) : '').replace('<svg class="pic', `<svg x="${x}" y="${y}" width="${s}" height="${s}" class="pic`)}</g>`;
 const sky = (top = '#cfe6f2', bot = '#f6efe0') => { const g = id('sk'); return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${g})"/>`; };
 const ground = (c = '#d9c38f', y = 190) => `<path d="M0 ${y}q100-14 200 0t200 0v${H - y}h-400z" fill="${c}"/><path d="M0 ${y}q100-14 200 0t200 0" fill="none" ${SW} opacity=".5"/>`;
 const sun = (x, y, r = 22, cls = 'sc-spin') => `<g class="${cls}" style="transform-origin:${x}px ${y}px">${Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${x + Math.cos(a) * (r + 6)}" y1="${y + Math.sin(a) * (r + 6)}" x2="${x + Math.cos(a) * (r + 15)}" y2="${y + Math.sin(a) * (r + 15)}" stroke="#f2a62a" stroke-width="4" stroke-linecap="round"/>`; }).join('')}</g><circle cx="${x}" cy="${y}" r="${r}" fill="#f8c53a" ${SW}/>`;
 const cloud = (x, y, s = 1, c = '#fbfcfd', cls = 'sc-drift') => `<g class="${cls}"><path transform="translate(${x} ${y}) scale(${s})" d="M0 20a14 14 0 0 1 6-26a20 20 0 0 1 36-6a16 16 0 0 1 22 32z" fill="${c}" ${SW}/></g>`;
-const label = (x, y, t, c = INK) => `<g class="sc-lab"><rect x="${x - t.length * 4.6 - 8}" y="${y - 15}" width="${t.length * 9.2 + 16}" height="22" rx="11" fill="#fffdf8" ${SW} stroke-width="1"/><text x="${x}" y="${y + 1}" font-size="13" font-weight="800" fill="${c}" text-anchor="middle" font-family="Tajawal,system-ui">${t}</text></g>`;
+const label = (x, y, t, c = INK) => `<g class="sc-lab"><rect x="${x - t.length * 4.4 - 10}" y="${y - 15}" width="${t.length * 8.8 + 20}" height="24" rx="12" fill="#0E4D4F" opacity=".14" transform="translate(0 3)"/><rect x="${x - t.length * 4.4 - 10}" y="${y - 16}" width="${t.length * 8.8 + 20}" height="24" rx="12" fill="#fffdf8"/><rect x="${x - t.length * 4.4 - 10}" y="${y - 16}" width="6" height="24" rx="3" fill="#c9962c"/><text x="${x}" y="${y + 1}" font-size="13" font-weight="700" fill="${c === INK ? '#0E4D4F' : c}" text-anchor="middle" font-family="'Noto Kufi Arabic',Tajawal,system-ui">${t}</text></g>`;
 const arrow = (d, c = '#0E4D4F') => { const m = id('ah'); return `<defs><marker id="${m}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs><path class="sc-flow" d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#${m})"/>`; };
 const wrap = (body, cls = '') => `<svg class="scene ${cls}" viewBox="0 0 ${W} ${H}" role="img">${body}</svg>`;
 

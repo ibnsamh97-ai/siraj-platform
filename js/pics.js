@@ -7,10 +7,10 @@ let uid = 0;
 const hx = c => { c = c.replace('#', ''); if (c.length === 3) c = [...c].map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); };
 const mixc = (c, t, k) => { const a = hx(c), b = hx(t); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
 const lt = (c, k = .35) => mixc(c, '#ffffff', k), dk = (c, k = .3) => mixc(c, '#1d1a17', k);
-const INK = '#2d2a26', SW = 'stroke="#2d2a26" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"';
+const INK = '#2d2a26', SW = 'stroke="#2d2a26" stroke-opacity=".16" stroke-width=".7" stroke-linejoin="round" stroke-linecap="round"';
 /* ---------- أدوات رسم ---------- */
 const grad = (c, kind = 'r', a = {}) => { const id = 'pg' + (++uid);
-  const stops = `<stop offset="0" stop-color="${lt(c, a.hi ?? .45)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${dk(c, a.lo ?? .32)}"/>`;
+  const stops = `<stop offset="0" stop-color="${lt(c, a.hi ?? .6)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${dk(c, a.lo ?? .42)}"/>`;
   const def = kind === 'r' ? `<radialGradient id="${id}" cx="${a.cx ?? .35}" cy="${a.cy ?? .3}" r="${a.r ?? .8}">${stops}</radialGradient>` : `<linearGradient id="${id}" x1="${a.x1 ?? 0}" y1="${a.y1 ?? 0}" x2="${a.x2 ?? 1}" y2="${a.y2 ?? 0}">${stops}</linearGradient>`;
   return [def, `url(#${id})`]; };
 const G = []; /* تعريفات الرسم الحالي */
