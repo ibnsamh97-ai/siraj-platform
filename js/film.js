@@ -125,3 +125,35 @@ S.film = (el, shots, {title = '', auto = true} = {}) => {
 };
 S.filmStep = (shots, title) => ({name: 'فيلم الشرح', render: el => S.film(el, shots, {title})});
 }
+
+/* فيلم تلقائي لكل درس ليس له فيلم مصنوع يدوياً: يجمع جمل الشرح من خطوات الدرس ويبني مشاهد بخلفية المادة ورسم الفكرة */
+{
+const S = window.SIRAJ, F = S.F;
+const grab = L => {
+  const out = [], u = S.ui, keep = {explain: u.explain, points: u.points, motion: u.motion, story: u.story};
+  u.explain = (el, sc) => sc.forEach(([, t]) => out.push(t)); u.points = (el, ps) => ps.forEach(p => out.push(typeof p === 'string' ? p : p[1] || p[0]));
+  u.motion = (el, svg, ls) => ls.forEach(l => out.push(l)); u.story = (el, sc) => sc.forEach(x => x.t && out.push(x.t));
+  const sy = S.say; S.say = () => {};
+  L.steps.slice(1).filter(s => /شرح|القصّة|القصة|المعنى|التفسير|نفهم|حديث|آية|الآية|الكريمة|نتعلّم|نتعلم|أتعلّم|معلومات|فكرة|الدرس|ملخّص|ملخص|نقاط|قاعدة|القاعدة|مفهوم/.test(s.name)).forEach(s => { try { s.render(document.createElement('div'), {done() {}}); } catch (e) {} });
+  Object.assign(u, keep); S.say = sy;
+  return [...new Set(out.map(t => String(t).replace(/<[^>]+>/g, '').trim()).filter(t => t.length > 6 && t.length < 160))].slice(0, 7);
+};
+const BG = {
+  islamic: i => [F.sky(['dawn', 'day', 'dusk'][i % 3]) + F.dunes('#e8d29a', '#cfae6a') + F.mosque(1380, 690, .45) + F.palm(160, 700, .7)],
+  science: i => [F.sky('day') + F.sun(1420, 120, 50) + F.cloud(260, 150, .6) + F.grass()],
+  social: i => [F.sky(i % 2 ? 'dawn' : 'day') + F.dunes('#d8c08a', '#b89a62') + F.palm(1440, 700, .6) + F.house(60, 700, 180, 130)],
+  math: () => [`<rect width="1600" height="900" fill="#e9e1cf"/><rect x="60" y="40" width="1480" height="640" rx="20" fill="#24463f"/><rect x="60" y="40" width="1480" height="640" rx="20" fill="none" stroke="#8a5a2b" stroke-width="22"/>` + F.floor('#b88a5a')],
+};
+const bgFor = (k, i) => (BG[k] || (() => [`<rect width="1600" height="900" fill="#f3ead6"/><rect x="0" y="0" width="1600" height="640" fill="#efe2c6"/>` + F.floor('#c99a6b') + `<rect x="1240" y="120" width="220" height="300" rx="12" fill="#8a5a2b"/>${[0, 1, 2].map(r => `<rect x="1260" y="${150 + r * 90}" width="180" height="60" fill="#${['c4572e', '2F6FB0', '3E8A4F'][r]}"/>`).join('')}`]))(i)[0];
+const card = (svg, i) => {
+  const s = svg.replace(/<svg\b/, '<svg x="340" y="70" width="920" height="560"');
+  return `<g class="${['rise', 'pop', 'drop'][i % 3]}"><rect x="320" y="${i % 2 ? 66 : 74}" width="960" height="590" rx="34" fill="#000" opacity=".22" transform="translate(10 16)"/><rect x="320" y="60" width="960" height="590" rx="34" fill="#fffdf6"/>${s}<rect x="320" y="60" width="960" height="590" rx="34" fill="none" stroke="#D9A441" stroke-width="8"/></g>`;
+};
+S.autoFilm = (L, k, meta) => {
+  if (!L || L.steps.some(s => s.name === 'فيلم الشرح') || L._af) return; L._af = 1;
+  let lines; try { lines = grab(L); } catch (e) { return; } if (lines.length < 2) return;
+  const shots = lines.map((t, i) => { const sn = S.sceneFor?.(t); const pic = sn ? S.scene(sn) : S.art('cov-' + k) || S.art('cov-reading');
+    return {art: bgFor(k, i) + card(pic, i), cap: t}; });
+  L.steps.splice(1, 0, S.filmStep(shots, meta?.t));
+};
+}

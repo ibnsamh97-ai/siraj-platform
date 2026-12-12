@@ -207,6 +207,7 @@ function book(n, k) {
 function lesson(n, k, i) {
   const key = n + '-' + k, L = (S.content[key] || {})[i], meta = (S.lessons[key] || [])[i - 1];
   if (!L) return book(n, k);
+  S.autoFilm?.(L, k, meta);
   const g = S.grades.find(x => x.n === n), sub = S.subjects[k], total = (S.lessons[key] || []).length;
   let step = 0;
   const main = shell(`<a href="#home">الصفوف</a> ‹ <a href="#g${n}">الصف ${g.name}</a> ‹ <a href="#g${n}-${k}">${sub.short}</a> ‹ الدرس ${ar(i)}`,
