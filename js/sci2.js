@@ -193,3 +193,19 @@ S.ui.melt = (el, {done} = {}) => {
   $('#cd', box).onclick = () => { liquid = false; show(); const t = `الانجماد: ${M[k][1]} عادت صلبة بعد التبريد`; $('#mt', box).textContent = t; say(t); seen.add('c'); if (seen.size === 2) once(box, done); };
 };
 })();
+/* عبور الشارع بأمان: الإشارة الضوئية */
+(() => {
+const S = window.SIRAJ, $ = (s, r = document) => r.querySelector(s);
+S.ui.crossing = (el, {done} = {}) => {
+  el.innerHTML = `<div class="sim"><h3>ساعد سارة على عبور الشارع بأمان: اضغط «اعبري» في الوقت الصحيح</h3>
+    <div class="road2"><div class="zebra"></div><div class="car" id="car">🚗</div><div class="kid" id="kid">🧒</div>
+    <div class="tl"><i id="lr"></i><i id="lg"></i></div></div><button class="btn gold" id="cross">🚶 اعبري</button><p class="xpl-t" id="cm"></p></div>`;
+  let green = false, t = 0, alive = true, ok = 0;
+  const tick = () => { if (!alive || !el.isConnected) return; t++; if (t % 6 === 0) { green = !green; $('#lr', el).classList.toggle('on', !green); $('#lg', el).classList.toggle('on', green); $('#car', el).classList.toggle('drive', !green); } setTimeout(tick, 1000); };
+  $('#lr', el).classList.add('on'); $('#car', el).classList.add('drive'); tick();
+  $('#cross', el).onclick = () => { const k = $('#kid', el);
+    if (green) { k.classList.add('go'); const m = 'أحسنتِ! عبرتِ من ممرّ المشاة والإشارة خضراء.'; $('#cm', el).textContent = m; S.say(m); if (++ok === 2) done?.(3); setTimeout(() => k.classList.remove('go'), 2500); }
+    else { k.classList.add('stop'); const m = 'توقّفي! الإشارة حمراء والسيارات تمرّ. انتظري الضوء الأخضر.'; $('#cm', el).textContent = m; S.say(m); setTimeout(() => k.classList.remove('stop'), 600); } };
+  S.cleanup = () => { alive = false; };
+};
+})();

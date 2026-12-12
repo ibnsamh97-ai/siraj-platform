@@ -577,3 +577,13 @@ h1{font-size:clamp(22px,7vw,36px)}
 .drop2{animation:dfall 1s linear infinite}@keyframes dfall{to{transform:translateY(90px);opacity:.2}}
 .ml-pot{width:200px;height:150px;margin:10px auto;border:6px solid #555;border-top:0;border-radius:0 0 50px 50px;display:grid;place-items:center;font-size:72px;background:#F5F0E3}
 @media(max-width:600px){.hrt,.lng,.dg{grid-template-columns:1fr}.mg{height:300px}.bar{width:130px}}
+.road2{position:relative;height:220px;max-width:640px;margin:auto;border-radius:16px;overflow:hidden;background:linear-gradient(#9FCB7A 0 22%,#555 22% 78%,#9FCB7A 78%)}
+.zebra{position:absolute;left:44%;width:12%;top:22%;bottom:22%;background:repeating-linear-gradient(#fff 0 12px,transparent 12px 24px)}
+.road2 .car{position:absolute;top:36%;font-size:50px;left:-20%;transform:scaleX(-1)}.road2 .car.drive{animation:drive 3s linear infinite}
+@keyframes drive{from{left:-15%}to{left:105%}}
+.road2 .kid{position:absolute;left:48%;top:80%;font-size:38px;transition:top 2s}.road2 .kid.go{top:-2%}.road2 .kid.stop{animation:shake .4s}
+.tl{position:absolute;right:6%;top:4%;background:#222;border-radius:10px;padding:6px;display:grid;gap:6px}.tl i{width:22px;height:22px;border-radius:50%;background:#444}
+#lr.on{background:#E33;box-shadow:0 0 12px #E33}#lg.on{background:#3C3;box-shadow:0 0 12px #3C3}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.nm{border:2px solid #E3B451;border-radius:18px;background:#FFFBEF;padding:16px;cursor:pointer;display:grid;gap:6px}
+.nm b{font:700 calc(30px*var(--fs)) var(--fq,serif);color:var(--teal)}.nm small{font:16px var(--fn);opacity:0;transition:opacity .4s}.nm.open small{opacity:1}
