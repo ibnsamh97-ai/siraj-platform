@@ -86,6 +86,32 @@ const SC = {
   family: () => sky('#f6ecdc', '#fbf7ee') + pic('🏡', 10, 60, 130) + pic('👪', 160, 70, 140) + `<g class="sc-beat" style="transform-origin:350px 60px">${pic('❤️', 320, 30, 56)}</g>` + ground('#c9d8a0', 205),
   school: () => sky() + sun(350, 40, 18) + pic('🏫', 30, 40, 170) + pic('🎒', 220, 120, 70) + pic('👦', 270, 100, 90, 'sc-walk') + ground('#c9d8a0', 200),
 };
+/* مشاهد أعيد تصميمها: الموضوع كبير ويملأ المشهد، والحركة تشرح الفكرة */
+Object.assign(SC, {
+  lungs: () => sky('#dfeef8', '#f6f8fa') + `<path d="M120 240q0-90 80-96t80 96z" fill="#f2c9a6" opacity=".55"/>` +
+    `<g class="sc-breathe" style="transform-origin:200px 150px">${pic('🫁', 120, 50, 160)}</g>` +
+    [0, 1, 2, 3].map(i => `<circle class="sc-inair" style="animation-delay:${i * .6}s" cx="${186 + i * 9}" cy="10" r="5" fill="#7fc1e8" opacity=".85"/>`).join('') +
+    [0, 1, 2].map(i => `<circle class="sc-outair" style="animation-delay:${1.6 + i * .6}s" cx="${208 - i * 8}" cy="60" r="4.5" fill="#b0b8c0" opacity=".8"/>`).join('') +
+    label(80, 70, 'شهيق') + label(320, 70, 'زفير'),
+  food: () => sky('#f6efe0', '#fbf8f0') + `<ellipse cx="200" cy="198" rx="176" ry="38" fill="#000" opacity=".08"/><ellipse cx="200" cy="186" rx="170" ry="42" fill="#f2ede2"/><ellipse cx="200" cy="180" rx="146" ry="32" fill="#fffdf8"/>` +
+    ['🥦', '🍎', '🍞', '🥛', '🍗', '🥕'].map((e, i) => { const x = 40 + i * 54, y = 94 - (i % 2) * 16; return `<g class="sc-pop" style="animation-delay:${i * .25}s;transform-origin:${x + 36}px ${y + 72}px">${pic(e, x, y, 72)}</g>`; }).join('') + label(200, 34, 'طبقٌ متوازن: من كلّ مجموعة'),
+  magnet: () => sky('#eceff3', '#f8f8f6') + ground('#d8d2c4', 200) +
+    `<path class="sc-field" d="M150 98q50-70 100 0M136 104q64-100 128 0M122 110q78-130 156 0" fill="none" stroke="#5f7fa8" stroke-width="2" stroke-dasharray="5 7"/>` + pic('🧲', 140, 70, 120) +
+    `<g class="sc-pull-l">${pic('📎', 60, 150, 54)}</g><g class="sc-pull-r">${pic('🔩', 290, 146, 58)}</g>` + pic('🪵', 10, 176, 50) + pic('🧸', 340, 160, 56) + label(200, 26, 'المغناطيس يجذب الحديد فقط'),
+  sound: () => sky('#eaf0f6', '#f8f8f6') + ground('#d9c8a6', 206) + `<g class="sc-beat" style="transform-origin:90px 200px">${pic('🥁', 20, 90, 130)}</g>` +
+    [0, 1, 2, 3, 4].map(i => `<path class="sc-ring" style="animation-delay:${i * .45}s" d="M160 70q46 60 0 120" fill="none" stroke="#2f7f8f" stroke-width="5" stroke-linecap="round"/>`).join('') + pic('👂', 270, 70, 120) + label(200, 30, 'الصوت اهتزاز ينتقل إلى الأذن'),
+  friction: () => sky() + sun(350, 40, 18) + `<path d="M0 180h200v60H0z" fill="#d8b47c"/><path d="M200 180h200v60H200z" fill="#bfe3f2"/>` +
+    Array.from({length: 18}, (_, i) => `<circle cx="${8 + i * 11}" cy="${186 + (i * 7) % 12}" r="2" fill="#a37a44"/>`).join('') + `<path d="M210 184h180" stroke="#fff" stroke-width="3" opacity=".7"/>` +
+    `<g class="sc-slide">${pic('🚗', 10, 104, 90)}</g>` + label(100, 226, 'رمل: احتكاك كبير') + label(300, 226, 'جليد: احتكاك قليل') + label(200, 30, 'الاحتكاك يبطئ الحركة'),
+  states: () => sky('#e8f0f6', '#f8f8f6') + `<rect x="0" y="196" width="400" height="44" fill="#d9cbb0"/>` +
+    `<g class="sc-melt" style="transform-origin:70px 196px">${pic('🧊', 20, 100, 100)}</g>` + arrow('M126 150h40') +
+    `<g transform="translate(170 92)"><path d="M0 0h62v94q0 10-31 10t-31-10z" fill="#eef5f8" opacity=".9"/><path class="sc-wave" d="M3 34h56v58q0 9-28 9t-28-9z" fill="#3f93d6" opacity=".85"/><path d="M8 6v84" stroke="#fff" stroke-width="4" opacity=".6"/></g>` + arrow('M240 150h40') +
+    [0, 1, 2, 3].map(i => `<path class="sc-up" style="animation-delay:${i * .5}s" d="M${300 + i * 20} 196q-8-18 0-36t0-36" fill="none" stroke="#a9b8c6" stroke-width="5" stroke-linecap="round"/>`).join('') + label(70, 76, 'صلب') + label(201, 70, 'سائل') + label(330, 76, 'غاز'),
+  push: () => sky() + ground('#c9d8a0', 196) + pic('🏃', 30, 70, 130, 'sc-walk') + `<g class="sc-slide">${pic('📦', 150, 96, 104)}</g>` + arrow('M270 150h90', '#c0392b') + label(200, 34, 'القوّة دفعٌ أو سحب'),
+  germ: () => sky('#eaf5ec', '#f8faf6') + [0, 1, 2, 3, 4].map(i => `<g class="sc-swim" style="animation-delay:${i * .6}s">${pic('🦠', 20 + i * 62, 50 + (i % 2) * 60, 62 - (i % 3) * 8)}</g>`).join('') +
+    `<g class="sc-pop">${pic('🧼', 250, 120, 110)}</g>` + Array.from({length: 7}, (_, i) => `<circle class="sc-up" style="animation-delay:${i * .4}s" cx="${260 + i * 14}" cy="${130 - (i % 3) * 10}" r="${5 + i % 3 * 2}" fill="#fff" stroke="#9fd0e8"/>`).join('') + label(200, 26, 'الجراثيم صغيرة جدّاً، نغسل أيدينا'),
+});
+
 /* كلمات تختار المشهد */
 const RULES = [
   ['desert', /صحراء|صحرا|يابسة|الجافّة|الجافة|الجمل|الصبّار|الصبار/], ['sea', /بحر|بحار|البيئة المائية|الأسماك|السمك|المائية|المحيط|النهر/], ['forest', /غابة|الغابات|الأشجار الكثيرة/],
@@ -107,6 +133,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .scene .sc-lab{animation:sc-in .6s cubic-bezier(.2,1.4,.4,1) both .8s}
 .scene .sc-spin{animation:sc-spin 18s linear infinite}
 .scene .sc-halo{animation:sc-halo 4s ease-in-out infinite}
+@keyframes sc-inair{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(90px);opacity:0}}@keyframes sc-outair{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-70px);opacity:0}}.scene .sc-inair{animation:sc-inair 2.4s ease-in infinite}.scene .sc-outair{animation:sc-outair 2.4s ease-out infinite}.scene .sc-pull-l{animation:sc-pl 3s ease-in-out infinite}.scene .sc-pull-r{animation:sc-pr 3s ease-in-out infinite}@keyframes sc-pl{50%{transform:translate(70px,-50px)}}@keyframes sc-pr{50%{transform:translate(-80px,-48px)}}
 @keyframes sc-halo{50%{transform:scale(1.12);opacity:.8}}
 .scene{filter:saturate(1.08)}
 .scene .sc-drift{animation:sc-drift 7s ease-in-out infinite}
