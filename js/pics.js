@@ -550,3 +550,7 @@ if (document.body) start(); else document.addEventListener('DOMContentLoaded', s
 const sayOrig = () => { if (S.say && !S.say._clean) { const o = S.say; S.say = t => o(String(t).replace(EMO, '').replace(/\s+/g, ' ').trim()); S.say._clean = 1; } };
 setTimeout(sayOrig, 0); document.addEventListener('DOMContentLoaded', sayOrig);
 })();
+/* تحديث تلقائي: إذا نُشرت نسخة أحدث من الصفحة يعيد التحميل مرّة واحدة */
+(() => { const cur = document.querySelector('meta[name=siraj-v]')?.content; if (!cur || location.protocol === 'file:') return;
+  const chk = () => fetch('index.html?t=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => { const m = t.match(/name="siraj-v" content="(\d+)"/); if (m && m[1] !== cur && sessionStorage.getItem('siraj-rl') !== m[1]) { sessionStorage.setItem('siraj-rl', m[1]); location.reload(); } }).catch(() => {});
+  setTimeout(chk, 1500); document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && chk()); })();
