@@ -22,7 +22,8 @@ const ago = ms => { const d = Math.floor((Date.now() - ms) / 864e5); return d <=
 /* ---------- tts (explanations only, never Quran) ---------- */
 let tts = null;
 window.claude?.use?.('tts').then(t => { tts = t; document.body.classList.add('has-tts'); }).catch(() => {});
-S.say = text => { if (!tts) return; tts.speak(text, {language: 'ar'}).catch(() => {}); };
+S.say = text => { if (!tts) return Promise.resolve(false); return tts.speak(text, {language: 'ar'}).then(() => true, () => false); };
+S.hasTts = () => !!tts;
 const sayBtn = text => tts ? `<button class="speak" data-say="${esc(text)}">🔈 استمع للشرح</button>` : '';
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) S.say(b.dataset.say); });
 
@@ -250,7 +251,7 @@ addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 /* =========================================================
    UI components shared by all lessons
    ========================================================= */
-S.ui = {};
+S.ui = S.ui || {};
 
 /* Surah: mushaf + recitation synced ayah by ayah */
 S.ui.surah = (el, s, opts = {}) => {

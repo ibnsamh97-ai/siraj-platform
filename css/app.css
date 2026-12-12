@@ -231,3 +231,29 @@ body.board main{max-width:none}
 :root[data-theme=dark] .tnote summary{color:var(--gold2)}
 .tnote p{margin:6px 0}
 .welcome.p{grid-template-columns:1fr}
+
+/* animated story */
+.story{display:grid;gap:12px}
+.st-stage{width:100%;height:auto;max-height:54vh;border-radius:22px;display:block;margin:auto;background:#F4E8D2;box-shadow:0 10px 30px -12px rgba(14,77,79,.35);cursor:pointer}
+.st-cap{background:var(--card,#fff);border:2px solid #E6DCC7;border-radius:18px;padding:14px 22px;min-height:96px;font-family:var(--fn);font-size:calc(25px*var(--fs));line-height:1.75}
+.st-cap b{font-family:var(--fh);font-size:.9em;margin-inline-end:8px}
+.st-cap p{display:inline;margin:0}
+.st-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.st-dots{display:flex;gap:6px;flex-wrap:wrap}
+.st-dots i{width:14px;height:14px;border-radius:50%;background:#E3D8C2;cursor:pointer;transition:background .3s}
+.st-dots i.on{background:var(--gold,#B8862B)}
+/* points */
+.points{display:grid;gap:12px;max-width:900px;margin:auto}
+.pt{display:flex;gap:16px;align-items:center;text-align:start;padding:16px 20px;border-radius:16px;border:2px solid #E6DCC7;background:#fff;font:600 calc(25px*var(--fs))/1.6 var(--fn);color:inherit;cursor:pointer;animation:pt-in .5s both}
+.pt .ic{font-size:1.5em;width:56px;height:56px;display:grid;place-items:center;border-radius:14px;background:#EAF3F0;flex:none}
+.pt.on{border-color:var(--gold,#B8862B);background:#FFF8E8;transform:scale(1.02)}
+@keyframes pt-in{from{opacity:0;transform:translateY(12px)}}
+/* judge */
+.judge{display:grid;gap:10px;max-width:900px;margin:auto}
+.jr{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:#fff;border:2px solid #E6DCC7;font:600 calc(23px*var(--fs))/1.6 var(--fn)}
+.jr span{flex:1}
+.jr button{width:58px;height:58px;border-radius:14px;border:2px solid #E6DCC7;background:#FBF8F1;font-size:28px;cursor:pointer}
+.jr.good{border-color:#3E8A4F;background:#EEF7EF}.jr.bad{border-color:#C4572E;background:#FBEDE7}
+.jr button.pick{background:var(--teal,#0E4D4F);color:#fff}
+.hadith{max-width:900px;margin:0 auto 18px;text-align:center;padding:26px;border-radius:22px;background:#FFF8E8;border:3px double var(--gold,#B8862B);font:700 calc(36px*var(--fs))/1.8 var(--fn);color:#14302F}
+.hadith small{display:block;font:600 18px var(--fu);color:#8A6A2B;margin-bottom:6px}

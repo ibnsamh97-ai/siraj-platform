@@ -180,4 +180,5 @@ S.content['1-islamic'] = {
   12: {steps: surahSteps(SURAH.asr)},
   17: {steps: surahSteps(SURAH.masad)}
 };
+S.surahSteps = surahSteps; S.SURAH = SURAH;
 }
