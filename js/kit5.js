@@ -37,7 +37,7 @@ K.build = (key, folder, last, L, goal = t => `أن يفهم التلميذ «${t
       el.innerHTML = `<div class="ptabs">${pages.map((n, j) => `<button class="${j ? '' : 'on'}" data-n="${n}">ص ${ar(n)}</button>`).join('')}</div><div id="pg"></div>`;
       const show = n => { ui().page(el.querySelector('#pg'), `assets/pages/${folder}/${n}.webp`); el.querySelectorAll('.ptabs button').forEach(x => x.classList.toggle('on', +x.dataset.n === n)); };
       el.querySelectorAll('.ptabs button').forEach(x => x.onclick = () => show(+x.dataset.n)); show(p0);
-    }}, ...tools]};
+    }}, ...tools.map(x => Array.isArray(x) ? {name: x[0], render: x[1]} : x)]};
     return {t, k, g: goal(t)};
   });
 };

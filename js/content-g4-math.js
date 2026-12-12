@@ -149,4 +149,5 @@ S.lessons['4-math'] = L.map(([t, k, p0, tools], i) => {
   }}, ...tools.map(x => Array.isArray(x) ? {name: x[0], render: x[1]} : x)]};
   return {t, k, g: `أن يتقن التلميذ «${t}» ويحلّ تمارينه.`};
 });
+S.MK = {T, MF, board, pvChart, fracBar, numLine, Q, u3, N, mix, G, P, B};
 }
