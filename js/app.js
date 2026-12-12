@@ -13,8 +13,9 @@ const store = {
 let me = store.get('me', null);
 const prog = () => store.get('p:' + (me ? me.id : 'guest'), {});
 function mark(key, stars, id = me ? me.id : 'guest') {
-  const p = store.get('p:' + id, {}); p[key] = Math.max(p[key] || 0, stars); store.set('p:' + id, p);
+  const p = store.get('p:' + id, {}), prev = p[key] || 0; p[key] = Math.max(prev, stars); store.set('p:' + id, p);
   const t = store.get('t:' + id, {}); t[key] = Date.now(); store.set('t:' + id, t);
+  dispatchEvent(new CustomEvent('siraj:mark', {detail: {key, stars, prev}}));
 }
 const lessonTitle = key => { const [g, k, i] = key.split('-'); const l = (S.lessons[g + '-' + k] || [])[i - 1]; return l ? l.t : key; };
 const ago = ms => { const d = Math.floor((Date.now() - ms) / 864e5); return d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : 'قبل ' + ar(d) + ' أيام'; };
@@ -112,6 +113,7 @@ function shell(crumbs, body) {
   $('#tb').onclick = () => { setBoard(!document.body.classList.contains('board')); $('#tb').setAttribute('aria-pressed', document.body.classList.contains('board')); };
   $('#fs').onclick = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen())?.catch?.(() => {}); };
   $('#out').onclick = () => { store.set('me', null); me = null; location.hash = 'login'; };
+  setTimeout(() => dispatchEvent(new Event('siraj:shell')));
   return $('main');
 }
 
@@ -192,7 +194,7 @@ function grade(n) {
 function book(n, k) {
   const g = S.grades.find(x => x.n === n), sub = S.subjects[k]; if (!g || !sub) return home();
   const key = n + '-' + k, ls = S.lessons[key] || [], c = S.content[key] || {}, p = prog();
-  const body = ls.length ? `<div class="map">${ls.map((l, i) => {
+  const body = ls.length ? `<div class="map path">${ls.map((l, i) => {
       const ok = c[i + 1], st = p[key + '-' + (i + 1)] || 0;
       return `<button class="ls ${ok ? '' : 'soon'} ${st ? 'done' : ''}" ${ok ? `onclick="location.hash='g${n}-${k}-${i + 1}'"` : 'disabled'}>
         <span class="n">${ar(i + 1)}</span><span><span class="t">${l.t}</span><br><span class="k">${l.k}${ok ? '' : ' · قيد الإعداد'}</span>${st ? `<br><span class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span>` : ''}</span></button>`;
@@ -445,6 +447,6 @@ S.ui.three = (el, build, {hint = 'اسحب لتدوير المجسم · قرّب
   }).catch(() => { hintEl.textContent = 'تعذّر تحميل المجسم. تأكد من الاتصال بالإنترنت.'; });
 };
 
-S.ui.esc = esc; S.ui.ar = ar; S.ui.sayBtn = sayBtn;
+S.lessonTitle = lessonTitle; S.ui.esc = esc; S.ui.ar = ar; S.ui.sayBtn = sayBtn;
 route();
 }
