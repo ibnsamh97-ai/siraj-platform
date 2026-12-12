@@ -411,7 +411,7 @@ img,svg,canvas,video{max-width:100%}
 .tframe.two{grid-template-columns:repeat(5,minmax(0,56px))}
 .mascot{width:60px;inset-inline-start:8px}
 .dock{top:auto;bottom:8px;transform:none;inset-inline-end:8px;grid-auto-flow:column;padding:5px;gap:4px;border-radius:14px}
-.dock button{width:40px;height:40px;font-size:16px}
+.dock button{width:44px;height:44px;font-size:18px}.dock:not(.open) button:not(.dk){display:none}
 .tpanel{inset-inline:6px!important;width:auto!important;max-width:none!important}
 main,.page,.wrap{padding-inline:10px}
 h1{font-size:clamp(22px,7vw,36px)}
@@ -587,3 +587,6 @@ h1{font-size:clamp(22px,7vw,36px)}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .nm{border:2px solid #E3B451;border-radius:18px;background:#FFFBEF;padding:16px;cursor:pointer;display:grid;gap:6px}
 .nm b{font:700 calc(30px*var(--fs)) var(--fq,serif);color:var(--teal)}.nm small{font:16px var(--fn);opacity:0;transition:opacity .4s}.nm.open small{opacity:1}
+
+.dock .dk{display:none}@media(max-width:700px){.dock .dk{display:block}}
+@media(max-width:700px){main{padding-bottom:84px}}

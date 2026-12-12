@@ -106,8 +106,9 @@ function parentExtras() {
 /* ---------- teacher dock: pen, spotlight, timer, name wheel, team race ---------- */
 function dock() {
   if ($('.dock')) return;
-  document.body.insertAdjacentHTML('beforeend', `<div class="dock"><button data-t="pen" title="قلم">✏️</button><button data-t="spot" title="بقعة ضوء">🔦</button><button data-t="timer" title="مؤقّت">⏱️</button><button data-t="wheel" title="عجلة الأسماء">🎡</button><button data-t="race" title="سباق الفرق">🏁</button></div>`);
-  document.querySelectorAll('.dock button').forEach(b => b.onclick = () => TOOLS[b.dataset.t](b));
+  document.body.insertAdjacentHTML('beforeend', `<div class="dock"><button class="dk" title="أدوات السبورة">⚙️</button><button data-t="pen" title="قلم">✏️</button><button data-t="spot" title="بقعة ضوء">🔦</button><button data-t="timer" title="مؤقّت">⏱️</button><button data-t="wheel" title="عجلة الأسماء">🎡</button><button data-t="race" title="سباق الفرق">🏁</button></div>`);
+  document.querySelectorAll('.dock button[data-t]').forEach(b => b.onclick = () => TOOLS[b.dataset.t](b));
+  $('.dock .dk').onclick = () => $('.dock').classList.toggle('open');
 }
 const close = id => $('#' + id)?.remove();
 const panel = (id, html) => { close(id); document.body.insertAdjacentHTML('beforeend', `<div class="tpanel" id="${id}"><button class="x" onclick="this.parentNode.remove()">✕</button>${html}</div>`); return $('#' + id); };
