@@ -177,9 +177,7 @@ const bookCut = ([u, [x, y, w, h]], i) => { const pad = .03; x = Math.max(0, x -
   return `<div class="bookcut ${MOVES[i % 4]}" style="aspect-ratio:${ar.toFixed(3)}"><img src="${u}" alt="" draggable="false" style="width:${(100 / w).toFixed(2)}%;left:${(-x / w * 100).toFixed(2)}%;top:${(-y / h * 100).toFixed(2)}%"><i class="bc-shine"></i></div>`; };
 S.visual = (pic, t, k, scenes) => {
   const list = cuts(), sn = S.sceneFor?.(t), prev = k > 0 && S.sceneFor?.(scenes[k - 1][1]);
-  const useScene = sn && sn !== prev && (!list.length || k % 2 === 1);
-  if (useScene) return S.scene(sn);
-  if (list.length) return bookCut(list[k % list.length], k);
+  if (sn) return S.scene(sn);
   if (sn) return S.scene(sn);
   return pic;
 };
