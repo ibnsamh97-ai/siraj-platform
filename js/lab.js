@@ -254,4 +254,5 @@ S.ui.states = (el, {done} = {}) => {
     v.read(`${ar(Math.round(T))} °س · ثلج ${ar(Math.round(ice * 100))}٪ · ماء ${ar(Math.round(water * 100))}٪`);
   });
 };
+S.lab = {plate, loop, follow, kit, bench, waterBox, tankParts, ar, say};
 })();
