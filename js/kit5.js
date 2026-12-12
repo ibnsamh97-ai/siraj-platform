@@ -10,6 +10,7 @@ K.ORDER = (title, items) => ({name: 'رتّب', render: (el, c) => ui().order(el
 K.SORT = (title, bins, items) => ({name: 'صنّف', render: (el, c) => ui().sort(el, bins.map(b => [b, '']), items.map(([n, b]) => ['', b, n]), {title, done: c.done})});
 K.MATCH = (title, pairs) => ({name: 'صِل', render: (el, c) => ui().match(el, pairs, {title, done: c.done})});
 K.QA = items => ({name: 'المناقشة', render: el => ui().qa(el, items)});
+K.SIM = (name, fn, o) => ({name, render: (el, c) => S.ui[fn](el, {...o, done: c.done})});
 K.FILM = (shots, title) => S.filmStep(shots, title);
 const hadith = (txt, who) => `<div class="hadith"><small>${who || 'قال رسولُ الله ' + SAW}:</small>«${txt}»<small style="margin:8px 0 0">صدق رسولُ الله</small></div>`;
 K.H = (txt, points) => ({name: 'الحديث الشريف', render: el => { el.innerHTML = hadith(txt) + '<div id="pp"></div>'; ui().points($('#pp', el), points); }});
