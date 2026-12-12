@@ -8,32 +8,41 @@ const SORT = (title, bins, items) => ['صنّف', (el, c) => ui().sort(el, bins,
 const SIM = (name, fn, o) => [name, (el, c) => ui()[fn](el, {...o, done: c.done})];
 const PARTS = (name, svg, names) => [name, (el, c) => ui().parts(el, svg, names, {done: c.done})];
 
-const PLANT = `<svg viewBox="0 0 300 320" class="psvg"><rect y="230" width="300" height="90" fill="#C9A46B"/>
-  <g data-p="root"><path d="M150 230q-4 30-20 60M150 232q6 34 24 58M150 240q-30 10-44 34M150 240q30 12 46 30" stroke="#8A5A2B" stroke-width="6" fill="none"/><rect x="100" y="230" width="100" height="70" fill="transparent"/></g>
-  <g data-p="stem"><rect x="143" y="90" width="14" height="142" fill="#3E8A4F"/><rect x="130" y="90" width="40" height="140" fill="transparent"/></g>
-  <g data-p="leaf"><path d="M150 180q-60-6-76-50q50 0 76 44M150 150q60-6 76-50q-50 0-76 44" fill="#5BAA4A"/></g>
-  <g data-p="flower" transform="translate(150 70)">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse rx="12" ry="24" cy="-22" fill="#F6A6C1" transform="rotate(${a})"/>`).join('')}<circle r="13" fill="#F2B233"/></g>
-  <g data-p="fruit"><circle cx="222" cy="128" r="16" fill="#D9412B"/><path d="M222 112v-8" stroke="#3E8A4F" stroke-width="4"/></g></svg>`;
-const BODY = `<svg viewBox="0 0 240 340" class="psvg">
-  <g data-p="head"><circle cx="120" cy="50" r="36" fill="#E8B48A"/><circle cx="108" cy="46" r="4"/><circle cx="132" cy="46" r="4"/><path d="M108 64q12 10 24 0" stroke="#6B3" fill="none" stroke-width="3"/><path d="M84 40q36-40 72 0q-4-26-36-28q-32 2-36 28" fill="#4A2E1F"/></g>
-  <g data-p="trunk"><rect x="84" y="88" width="72" height="110" rx="20" fill="#2B9C9E"/></g>
-  <g data-p="arm"><rect x="44" y="94" width="36" height="96" rx="16" fill="#2B9C9E" transform="rotate(12 62 94)"/><rect x="160" y="94" width="36" height="96" rx="16" fill="#2B9C9E" transform="rotate(-12 178 94)"/></g>
-  <g data-p="hand"><circle cx="46" cy="196" r="16" fill="#E8B48A"/><circle cx="194" cy="196" r="16" fill="#E8B48A"/></g>
-  <g data-p="leg"><rect x="88" y="196" width="28" height="104" rx="12" fill="#0E4D4F"/><rect x="124" y="196" width="28" height="104" rx="12" fill="#0E4D4F"/></g>
-  <g data-p="foot"><ellipse cx="96" cy="310" rx="24" ry="12" fill="#5B3A22"/><ellipse cx="144" cy="310" rx="24" ry="12" fill="#5B3A22"/></g></svg>`;
-const BIRD = `<svg viewBox="0 0 320 240" class="psvg">
-  <g data-p="body"><ellipse cx="160" cy="130" rx="80" ry="52" fill="#E3B451"/></g>
-  <g data-p="head"><circle cx="248" cy="90" r="34" fill="#E3B451"/><circle cx="258" cy="82" r="5"/></g>
-  <g data-p="beak"><path d="M278 92l32 8-32 10z" fill="#C4572E"/></g>
-  <g data-p="wing"><path d="M120 120q40-60 100-10q-50 30-100 10" fill="#B8862B"/></g>
-  <g data-p="tail"><path d="M84 120l-60-30 10 50 -12 40 64-34z" fill="#8A5A2B"/></g>
-  <g data-p="legs"><path d="M150 180v40m-10 0h20M180 180v40m-10 0h20" stroke="#C4572E" stroke-width="6"/></g></svg>`;
-const FISH = `<svg viewBox="0 0 320 200" class="psvg"><rect width="320" height="200" fill="#DDF0F7"/>
-  <g data-p="body"><ellipse cx="150" cy="100" rx="90" ry="50" fill="#F28C38"/></g>
-  <g data-p="tail"><path d="M64 100l-50-40v80z" fill="#D9612B"/></g>
-  <g data-p="fin"><path d="M140 52l30-36 20 40z" fill="#D9612B"/><path d="M150 140l20 30 16-30z" fill="#D9612B"/></g>
-  <g data-p="gills"><path d="M200 70q-14 30 0 60" stroke="#8A3B12" stroke-width="5" fill="none"/></g>
-  <g data-p="eye"><circle cx="216" cy="88" r="9" fill="#fff"/><circle cx="218" cy="88" r="4"/></g></svg>`;
+const DEF = (...g) => `<defs>${g.join('')}<filter id="psh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
+const LG = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const RG = (id, a, b, cx = .35, cy = .3) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".8"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const PLANT = `<svg viewBox="0 0 300 320" class="psvg">${DEF(LG('pSky', '#d9eef8', '#f6f3e8'), LG('pSoil', '#a87a48', '#5e3d1d'), LG('pStem', '#3e9a4c', '#22623a', 1, 0), RG('pLeaf', '#9be07a', '#2f7d35'), RG('pPet', '#ffd3e2', '#e2558a', .5, .9), RG('pFr', '#ff8a6a', '#b31f12'), RG('pCtr', '#ffe9a0', '#e39a1d'))}
+  <rect width="300" height="232" fill="url(#pSky)"/><rect y="230" width="300" height="90" fill="url(#pSoil)"/><path d="M0 230h300" stroke="#c99a62" stroke-width="3"/>
+  ${Array.from({length: 14}, (_, i) => `<ellipse cx="${(i * 47) % 300}" cy="${250 + (i * 29) % 64}" rx="5" ry="3" fill="#4a2f15" opacity=".35"/>`).join('')}
+  <g data-p="root"><path d="M150 230q-4 30-20 60M150 232q6 34 24 58M150 240q-30 10-44 34M150 240q30 12 46 30M132 262q-12 4-18 14M170 262q12 6 16 16" stroke="#f0d9b0" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="100" y="230" width="100" height="70" fill="transparent"/></g>
+  <ellipse cx="150" cy="232" rx="40" ry="6" fill="#2a1a0a" opacity=".3" filter="url(#psh)"/>
+  <g data-p="stem"><rect x="143" y="90" width="14" height="142" rx="6" fill="url(#pStem)"/><path d="M146 96v130" stroke="#bff0c0" stroke-width="2" opacity=".5"/><rect x="130" y="90" width="40" height="140" fill="transparent"/></g>
+  <g data-p="leaf"><path d="M150 182q-62-4-80-52q54-2 80 44z" fill="url(#pLeaf)"/><path d="M150 176q-40-14-70-44" stroke="#2a6a2e" stroke-width="2" fill="none" opacity=".6"/><path d="M150 152q62-4 80-52q-54-2-80 44z" fill="url(#pLeaf)"/><path d="M150 146q40-14 70-44" stroke="#2a6a2e" stroke-width="2" fill="none" opacity=".6"/></g>
+  <g data-p="flower" transform="translate(150 70)">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse rx="13" ry="25" cy="-22" fill="url(#pPet)" transform="rotate(${a})"/>`).join('')}<circle r="14" fill="url(#pCtr)"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${Math.cos(i * 1.26) * 6}" cy="${Math.sin(i * 1.26) * 6}" r="1.6" fill="#a8620d"/>`).join('')}</g>
+  <g data-p="fruit"><path d="M222 112q4-10 12-12" stroke="#2f7d35" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="222" cy="130" r="18" fill="url(#pFr)"/><ellipse cx="215" cy="122" rx="5" ry="3" fill="#fff" opacity=".6" transform="rotate(-30 215 122)"/></g></svg>`;
+const BODY = `<svg viewBox="0 0 240 340" class="psvg">${DEF(RG('bSk', '#ffe0c4', '#d99b6c'), LG('bSh', '#4cc3c4', '#16707a', 1, 0), LG('bPa', '#2b6b78', '#0b3a44', 1, 0), RG('bFt', '#8a5a36', '#3a2210'), LG('bHr', '#5a3a22', '#2a180c'))}
+  <ellipse cx="120" cy="322" rx="80" ry="10" fill="#1b2a2c" opacity=".25" filter="url(#psh)"/>
+  <g data-p="leg"><rect x="88" y="192" width="28" height="112" rx="13" fill="url(#bPa)"/><rect x="124" y="192" width="28" height="112" rx="13" fill="url(#bPa)"/></g>
+  <g data-p="foot"><ellipse cx="96" cy="310" rx="25" ry="12" fill="url(#bFt)"/><ellipse cx="144" cy="310" rx="25" ry="12" fill="url(#bFt)"/></g>
+  <g data-p="arm"><rect x="44" y="94" width="36" height="96" rx="17" fill="url(#bSh)" transform="rotate(12 62 94)"/><rect x="160" y="94" width="36" height="96" rx="17" fill="url(#bSh)" transform="rotate(-12 178 94)"/></g>
+  <g data-p="trunk"><rect x="82" y="86" width="76" height="114" rx="24" fill="url(#bSh)"/><path d="M96 98q-4 40 0 90" stroke="#bff4f4" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/></g>
+  <g data-p="hand"><circle cx="46" cy="196" r="16" fill="url(#bSk)"/><circle cx="194" cy="196" r="16" fill="url(#bSk)"/></g>
+  <g data-p="head"><rect x="108" y="76" width="24" height="16" fill="url(#bSk)"/><circle cx="120" cy="50" r="37" fill="url(#bSk)"/><path d="M83 46q2-40 38-40q36 2 36 38q-14-20-38-18q-22 2-36 20z" fill="url(#bHr)"/><ellipse cx="107" cy="52" rx="4" ry="5" fill="#222"/><ellipse cx="133" cy="52" rx="4" ry="5" fill="#222"/><circle cx="108.5" cy="50" r="1.4" fill="#fff"/><circle cx="134.5" cy="50" r="1.4" fill="#fff"/><circle cx="98" cy="64" r="6" fill="#f08a7a" opacity=".4"/><circle cx="142" cy="64" r="6" fill="#f08a7a" opacity=".4"/><path d="M110 68q10 8 20 0" stroke="#7a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`;
+const BIRD = `<svg viewBox="0 0 320 240" class="psvg">${DEF(LG('dSky', '#dff0fa', '#f6f3e8'), RG('dBd', '#ffe08a', '#d49a22'), RG('dWg', '#e0a640', '#8a5a1a'), LG('dTl', '#a8692a', '#5a3410', 1, 0), LG('dBk', '#ff9a5a', '#c4502a'))}
+  <rect width="320" height="240" fill="url(#dSky)"/><ellipse cx="165" cy="226" rx="90" ry="8" fill="#1b2a2c" opacity=".2" filter="url(#psh)"/><path d="M60 226h200" stroke="#8a6a3a" stroke-width="6" stroke-linecap="round"/>
+  <g data-p="tail"><path d="M84 120l-62-32 12 50-14 42 64-34z" fill="url(#dTl)"/></g>
+  <g data-p="legs"><path d="M150 176v46m-12 0h24M182 176v46m-12 0h24" stroke="#c4572e" stroke-width="6" stroke-linecap="round"/></g>
+  <g data-p="body"><ellipse cx="160" cy="130" rx="82" ry="54" fill="url(#dBd)"/><ellipse cx="170" cy="154" rx="46" ry="22" fill="#fff3c8" opacity=".55"/></g>
+  <g data-p="wing"><path d="M114 122q42-66 106-12q-54 34-106 12z" fill="url(#dWg)"/><path d="M132 116q30-26 66-8M140 124q28-14 56-6" stroke="#6a4210" stroke-width="2" fill="none" opacity=".5"/></g>
+  <g data-p="head"><circle cx="248" cy="90" r="35" fill="url(#dBd)"/><circle cx="259" cy="82" r="6" fill="#222"/><circle cx="261" cy="80" r="2" fill="#fff"/><circle cx="250" cy="100" r="6" fill="#f08a5a" opacity=".4"/></g>
+  <g data-p="beak"><path d="M279 86l34 10-34 12z" fill="url(#dBk)"/><path d="M279 97h30" stroke="#8a2a10" stroke-width="1.5"/></g></svg>`;
+const FISH = `<svg viewBox="0 0 320 200" class="psvg">${DEF(LG('fW', '#9fd8f0', '#2f8ac0'), RG('fB', '#ffc070', '#d9541a'), LG('fT', '#ff8a3a', '#b03a10', 1, 0))}
+  <rect width="320" height="200" fill="url(#fW)"/>${Array.from({length: 6}, (_, i) => `<circle cx="${250 + i * 9}" cy="${60 - i * 10}" r="${3 + i % 3}" fill="none" stroke="#fff" opacity=".7"/>`).join('')}<path d="M0 190q60-14 120 0t120 0t80-4v14H0z" fill="#e8d29a"/>
+  <g data-p="tail"><path d="M66 100l-52-42q14 42 0 84z" fill="url(#fT)"/></g>
+  <g data-p="fin"><path d="M134 54q20-44 54 2z" fill="url(#fT)"/><path d="M148 142q14 34 38 0z" fill="url(#fT)"/></g>
+  <g data-p="body"><ellipse cx="150" cy="100" rx="92" ry="52" fill="url(#fB)"/>${[0, 1, 2].map(i => `<path d="M${110 + i * 26} 62q14 38 0 76" stroke="#fff" stroke-width="7" opacity=".55" fill="none"/>`).join('')}</g>
+  <g data-p="gills"><path d="M200 68q-16 32 0 64" stroke="#8a3b12" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <g data-p="eye"><circle cx="216" cy="88" r="10" fill="#fff"/><circle cx="219" cy="88" r="5" fill="#222"/><circle cx="221" cy="86" r="1.6" fill="#fff"/></g></svg>`;
 
 const L = [
  ['العلم ومهاراته', 'مدخل', 7, [X([[E('👀', '🔍'), 'العالِمُ الصغيرُ يلاحظُ الأشياءَ بحواسّه.'], [E('🔍', '🐜'), 'العدسةُ المكبِّرةُ تُريني الأشياءَ الصغيرةَ كبيرة.'], [E('📏', '🌡️'), 'أقيسُ بالمسطرة الطول، وبالمحرار الحرارة.'], [E('🗂️', '🍎', '🍌'), 'أُصنِّفُ الأشياءَ وأُقارنُ بينها.']]),
