@@ -12,9 +12,12 @@ const store = {
 };
 let me = store.get('me', null);
 const prog = () => store.get('p:' + (me ? me.id : 'guest'), {});
-function mark(key, stars) {
-  const p = prog(); p[key] = Math.max(p[key] || 0, stars); store.set('p:' + (me ? me.id : 'guest'), p);
+function mark(key, stars, id = me ? me.id : 'guest') {
+  const p = store.get('p:' + id, {}); p[key] = Math.max(p[key] || 0, stars); store.set('p:' + id, p);
+  const t = store.get('t:' + id, {}); t[key] = Date.now(); store.set('t:' + id, t);
 }
+const lessonTitle = key => { const [g, k, i] = key.split('-'); const l = (S.lessons[g + '-' + k] || [])[i - 1]; return l ? l.t : key; };
+const ago = ms => { const d = Math.floor((Date.now() - ms) / 864e5); return d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : 'قبل ' + ar(d) + ' أيام'; };
 
 /* ---------- tts (explanations only, never Quran) ---------- */
 let tts = null;
@@ -46,6 +49,11 @@ const roleIcon = {
   parent: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="17" cy="14" r="6"/><circle cx="33" cy="20" r="4.5"/><path d="M6 40c0-7 5-12 11-12s11 5 11 12M27 40c0-5 3-9 6-9s6 4 6 9"/></svg>'
 };
 const roleName = {teacher: 'معلّم', student: 'طالب', parent: 'وليّ أمر'};
+const roleWhy = {
+  teacher: 'يعرض الدرس على السبورة الذكية: تلاوة، رسوم متحركة، مجسمات، وأنشطة يشارك فيها الصف.',
+  student: 'يتعلّم بنفسه: يسمع ويحفظ ويلعب ويجمع النجوم، ويكمل من حيث توقف.',
+  parent: 'يتابع ابنه: ماذا أنجز، أين يحتاج مراجعة، وكيف يساعده في البيت.'
+};
 
 function login() {
   const recent = store.get('profiles', []);
@@ -65,7 +73,8 @@ function login() {
       <div class="roles" role="group" aria-label="الصفة">
         ${Object.keys(roleName).map(r => `<button class="role" data-role="${r}" aria-pressed="${r === role}">${roleIcon[r]}${roleName[r]}</button>`).join('')}
       </div>
-      <div><label for="nm">الاسم</label><input id="nm" autocomplete="name" placeholder="مثال: أ. علي حسن"></div>
+      <p class="why" id="why">${roleWhy[role]}</p>
+      <div><label for="nm" id="nmL">اسم المعلّم</label><input id="nm" autocomplete="name" placeholder="مثال: أ. علي حسن"></div>
       <div><label for="gr">الصف</label><select id="gr">${S.grades.map(g => `<option value="${g.n}">الصف ${g.name} الابتدائي</option>`).join('')}</select></div>
       <button class="btn" id="go" disabled>دخول ←</button>
       ${recent.length ? `<div><label>دخلت سابقاً</label><div class="recent">${recent.map((p, i) => `<button class="chip" data-p="${i}">${esc(p.name)} · ${roleName[p.role]}</button>`).join('')}</div></div>` : ''}
@@ -74,13 +83,15 @@ function login() {
   const nm = $('#nm'), go = $('#go');
   app.querySelectorAll('.role').forEach(b => b.onclick = () => {
     role = b.dataset.role; app.querySelectorAll('.role').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('#why').textContent = roleWhy[role];
+    $('#nmL').textContent = role === 'parent' ? 'اسم وليّ الأمر' : role === 'teacher' ? 'اسم المعلّم' : 'اسم الطالب';
   });
   nm.oninput = () => go.disabled = !nm.value.trim();
   const enter = p => {
     me = p; store.set('me', p);
     const list = store.get('profiles', []).filter(x => x.id !== p.id); list.unshift(p); store.set('profiles', list.slice(0, 6));
     if (p.role === 'teacher') setBoard(true);
-    location.hash = 'g' + p.grade;
+    location.hash = 'home';
   };
   go.onclick = () => enter({id: Date.now().toString(36), name: nm.value.trim(), role, grade: +$('#gr').value});
   nm.onkeydown = e => { if (e.key === 'Enter' && nm.value.trim()) go.click(); };
@@ -104,8 +115,63 @@ function shell(crumbs, body) {
 }
 
 function home() {
-  shell('', `<div class="hero"><div><h1>اختر الصف</h1><p>المرحلة الابتدائية · المنهج العراقي ٢٠٢٣–٢٠٢٤</p></div></div>
-    <div class="grades">${S.grades.map(g => `<button class="grade" onclick="location.hash='g${g.n}'">${pat}<b>${g.name}</b><span>${ar(Object.keys(g.books).length)} كتب</span></button>`).join('')}</div>`);
+  if (me?.role === 'student') return homeStudent();
+  if (me?.role === 'parent') return homeParent();
+  return homeTeacher();
+}
+const gradeName = n => (S.grades.find(g => g.n === n) || S.grades[0]).name;
+const readyLessons = n => Object.entries(S.content).filter(([k]) => k.startsWith(n + '-'))
+  .flatMap(([k, c]) => Object.keys(c).map(i => ({key: k + '-' + i, h: 'g' + k + '-' + i, t: lessonTitle(k + '-' + i), sub: S.subjects[k.split('-')[1]].short})));
+const gradesRow = () => `<h2 class="sec">كل الصفوف</h2><div class="grades">${S.grades.map(g => `<button class="grade" onclick="location.hash='g${g.n}'">${pat}<b>${g.name}</b><span>${ar(Object.keys(g.books).length)} كتب</span></button>`).join('')}</div>`;
+
+function homeTeacher() {
+  const last = store.get('last:' + me.id, null), n = me.grade || 1, ready = readyLessons(n);
+  shell('لوحة المعلّم', `
+    <section class="welcome t">
+      <div><span class="tag">لوحة المعلّم · الصف ${gradeName(n)}</span><h1>أهلاً ${esc(me.name)}، حصّتك جاهزة للعرض</h1>
+        <p>افتح الدرس على السبورة الذكية. التلاوة تعمل بصوت القارئ، والرسوم تتقدم بلمسة، والأنشطة يحلّها التلاميذ على الشاشة.</p>
+        <div class="row">${last ? `<button class="btn gold" onclick="location.hash='${last.h}'">▶ تابِع: ${esc(lessonTitle(last.key))}</button>` : ''}<button class="btn ${last ? 'ghost light' : 'gold'}" onclick="location.hash='g${n}'">كتب الصف ${gradeName(n)}</button></div></div>
+      <ol class="how"><li><b>اختر الدرس</b>من كتاب الصف.</li><li><b>اعرضه</b>بوضع السبورة وملء الشاشة.</li><li><b>شارك الصف</b>في الترديد والأنشطة والاختبار.</li></ol>
+    </section>
+    <h2 class="sec">دروس جاهزة للعرض الآن</h2>
+    <div class="quick">${ready.map(l => `<button onclick="location.hash='${l.h}'"><span class="tag">${l.sub}</span><b>${l.t}</b></button>`).join('') || '<p class="note">دروس هذا الصف قيد الإعداد.</p>'}</div>
+    ${gradesRow()}`);
+}
+
+function homeStudent() {
+  const n = me.grade || 1, p = prog(), last = store.get('last:' + me.id, null), ready = readyLessons(n);
+  const stars = Object.values(p).reduce((a, b) => a + b, 0), done = Object.keys(p).length;
+  const next = ready.find(l => !p[l.key]);
+  shell('رحلتي', `
+    <section class="welcome s">
+      <div><span class="tag">الصف ${gradeName(n)}</span><h1>أهلاً ${esc(me.name)}!</h1>
+        <p>كل درس تكمله يعطيك نجوماً. اسمع، واحفظ، والعب، ثم اختبر نفسك.</p>
+        <div class="row">${last ? `<button class="btn gold" onclick="location.hash='${last.h}'">▶ أكمل: ${esc(lessonTitle(last.key))}</button>` : ''}
+        ${next ? `<button class="btn ${last ? 'ghost light' : 'gold'}" onclick="location.hash='${next.h}'">الدرس التالي: ${next.t}</button>` : ''}</div></div>
+      <div class="score"><div><b>${ar(stars)}</b><span>نجمة</span></div><div><b>${ar(done)}</b><span>درساً أكملتُه</span></div></div>
+    </section>
+    <h2 class="sec">دروسي</h2>
+    <div class="quick">${ready.map(l => `<button class="${p[l.key] ? 'did' : ''}" onclick="location.hash='${l.h}'"><span class="tag">${l.sub}</span><b>${l.t}</b><span class="stars">${'★'.repeat(p[l.key] || 0)}${'☆'.repeat(3 - (p[l.key] || 0))}</span></button>`).join('')}</div>`);
+}
+
+function homeParent() {
+  const kids = store.get('profiles', []).filter(x => x.role === 'student');
+  const card = k => {
+    const p = store.get('p:' + k.id, {}), t = store.get('t:' + k.id, {}), ready = readyLessons(k.grade || 1);
+    const done = ready.filter(l => p[l.key]), weak = ready.filter(l => p[l.key] === 1), todo = ready.filter(l => !p[l.key]);
+    const lastT = Math.max(0, ...Object.values(t));
+    return `<article class="kid"><header><h3>${esc(k.name)}</h3><span class="tag">الصف ${gradeName(k.grade || 1)} · آخر نشاط: ${lastT ? ago(lastT) : 'لم يبدأ بعد'}</span></header>
+      <div class="kbar"><div class="bar"><i style="width:${ready.length ? done.length / ready.length * 100 : 0}%"></i></div><b>${ar(done.length)} / ${ar(ready.length)}</b></div>
+      <div class="cols"><div><h4>أنجز</h4>${done.map(l => `<p>${l.t} <span class="stars">${'★'.repeat(p[l.key])}</span></p>`).join('') || '<p class="note">لا شيء بعد</p>'}</div>
+      <div><h4>يحتاج مراجعة</h4>${weak.map(l => `<p>${l.t}</p>`).join('') || '<p class="note">لا شيء، أحسن!</p>'}</div>
+      <div><h4>التالي</h4>${todo.slice(0, 3).map(l => `<p><a href="#${l.h}">${l.t}</a></p>`).join('') || '<p class="note">أكمل كل الدروس الجاهزة</p>'}</div></div></article>`;
+  };
+  shell('متابعة الأبناء', `
+    <section class="welcome p"><div><span class="tag">وليّ الأمر</span><h1>أهلاً ${esc(me.name)}، هذا ما أنجزه أبناؤك</h1>
+      <p>تظهر هنا حسابات الطلاب التي دخلت على هذا الجهاز. اجلس مع ابنك عشر دقائق: استمعا معاً للسورة، ثم دعه يحلّ النشاط وحده.</p></div></section>
+    ${kids.length ? kids.map(card).join('') : `<div class="empty"><h2>لا يوجد طالب على هذا الجهاز بعد</h2><p>اخرج وادخل بصفة «طالب» باسم ابنك، وبعد أن يدرس ارجع هنا لترى تقدّمه.</p><button class="btn" onclick="document.getElementById('out').click()">دخول باسم ابني</button></div>`}
+    <h2 class="sec">كيف تساعده في البيت</h2>
+    <ol class="how wide"><li><b>اسمعا معاً</b>شغّل التلاوة واطلب منه أن يردّد بعد القارئ، ثم كرّر الآية ثلاث مرات.</li><li><b>دعه يحاول</b>في الأنشطة والاختبار؛ النجوم تشجعه على الإعادة حتى يتقن.</li><li><b>راجع الضعيف</b>الدروس في عمود «يحتاج مراجعة» حصل فيها على نجمة واحدة.</li></ol>`);
 }
 
 function grade(n) {
@@ -142,11 +208,13 @@ function lesson(n, k, i) {
   let step = 0;
   const main = shell(`<a href="#home">الصفوف</a> ‹ <a href="#g${n}">الصف ${g.name}</a> ‹ <a href="#g${n}-${k}">${sub.short}</a> ‹ الدرس ${ar(i)}`,
     `<div class="lesson">
-      <div class="lhead"><div><span class="tag">الدرس ${ar(i)} · ${meta.k}</span><h1>${meta.t}</h1></div>
+      <div class="lhead"><div><span class="tag">الدرس ${ar(i)} · ${meta.k}</span><h1>${meta.t}</h1>
+        ${meta.g && me?.role !== 'student' ? `<details class="tnote"><summary>هدف الدرس وخطواته</summary><p><b>الهدف:</b> ${meta.g}</p><p><b>الخطوات:</b> ${L.steps.map(x => x.name).join(' ← ')}</p></details>` : ''}</div>
         <div class="steps" role="tablist">${L.steps.map((s, j) => `<button role="tab" data-s="${j}">${s.name}</button>`).join('')}</div></div>
       <section class="stage" id="stage"></section>
       <div class="nav"><button class="btn ghost" id="prev">→ السابق</button><button class="btn" id="next">التالي ←</button></div>
     </div>`);
+  store.set('last:' + (me ? me.id : 'guest'), {h: `g${n}-${k}-${i}`, key: key + '-' + i, at: Date.now()});
   const stage = $('#stage');
   const ctx = {done: stars => mark(key + '-' + i, stars)};
   const show = j => {
@@ -242,7 +310,7 @@ S.ui.order = (el, items, {title, quran, done} = {}) => {
   let next = 0;
   el.innerHTML = `<h3 class="center" style="font-size:30px;margin-bottom:18px">${title}</h3>
     <div class="order">${items.map((_, j) => `<div class="slot" data-j="${j}"><span class="num">${ar(j + 1)}</span></div>`).join('')}</div>
-    <div class="pool">${shuffled.map(x => `<button class="tile" style="${quran ? '' : 'font-family:Reem Kufi'}" data-j="${x.j}">${x.t}</button>`).join('')}</div>
+    <div class="pool">${shuffled.map(x => `<button class="tile" style="${quran ? '' : 'font-family:var(--fn)'}" data-j="${x.j}">${x.t}</button>`).join('')}</div>
     <div class="result" id="res"></div>`;
   let miss = 0;
   el.querySelectorAll('.pool .tile').forEach(b => b.onclick = () => {

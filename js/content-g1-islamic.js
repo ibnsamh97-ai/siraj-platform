@@ -70,15 +70,19 @@ const kaaba = (THREE, root) => {
   x.fillStyle = '#0b0b0b'; x.font = 'bold 64px Amiri, serif'; x.textAlign = 'center'; x.direction = 'rtl';
   x.fillText('لا إله إلا الله محمد رسول الله', 512, 330);
   const tex = new THREE.CanvasTexture(cv);
-  const cloth = new THREE.MeshStandardMaterial({map: tex, roughness: .85});
-  const k = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3, 2.1), cloth); k.position.y = 1.5; root.add(k);
+  const cloth = new THREE.MeshStandardMaterial({map: tex, roughness: .85}), plain = new THREE.MeshStandardMaterial({color: 0x0b0b0b, roughness: .9});
+  const k = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3, 2.1), [cloth, cloth, plain, plain, cloth, cloth]); k.position.y = 1.5; root.add(k);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(2.6, .14, 2.3), new THREE.MeshStandardMaterial({color: 0xD8D2C2})); base.position.y = .07; root.add(base);
   const door = new THREE.Mesh(new THREE.BoxGeometry(.6, 1.1, .05), new THREE.MeshStandardMaterial({color: 0xD4AF37, metalness: .7, roughness: .3}));
   door.position.set(.55, 1.45, 1.07); root.add(door);
   const stone = new THREE.Mesh(new THREE.SphereGeometry(.12, 16, 16), new THREE.MeshStandardMaterial({color: 0x3a2a22, metalness: .4}));
   stone.position.set(1.2, .9, 1.06); root.add(stone);
   // Hijr Ismail: low curved wall
-  const hijr = new THREE.Mesh(new THREE.TorusGeometry(1.4, .12, 8, 40, Math.PI), new THREE.MeshStandardMaterial({color: 0xF5F2EA}));
-  hijr.rotation.x = -Math.PI / 2; hijr.position.set(0, .35, -1.05); hijr.scale.set(1, 1.2, 3); root.add(hijr);
+  const wallM = new THREE.MeshStandardMaterial({color: 0xF5F2EA, roughness: .5});
+  for (let j = 0; j <= 24; j++) {
+    const a = Math.PI * j / 24, seg = new THREE.Mesh(new THREE.BoxGeometry(.24, .5, .16), wallM);
+    seg.position.set(Math.cos(a) * 1.25, .25, -1.05 - Math.sin(a) * 1.5); seg.rotation.y = Math.atan2(Math.cos(a) * 1.5, Math.sin(a) * 1.25); root.add(seg);
+  }
   // Maqam Ibrahim
   const maqam = new THREE.Mesh(new THREE.CylinderGeometry(.22, .3, .9, 12), new THREE.MeshStandardMaterial({color: 0xD4AF37, metalness: .6, roughness: .35}));
   maqam.position.set(1.6, .45, 2.4); root.add(maqam);
@@ -93,7 +97,7 @@ const pillarsSvg = (() => {
     <rect x="10" y="206" width="260" height="18" rx="4" fill="${G}"/>
     <rect x="0" y="222" width="280" height="10" rx="3" fill="#8A6A28"/>
     ${xs.map((x, i) => `<g data-k="${i + 1}"><rect class="pl ${''}" x="${x - 14}" y="90" width="28" height="116" rx="5" fill="${i % 2 ? TL : T}"/><rect x="${x - 18}" y="84" width="36" height="10" rx="3" fill="${G}"/>
-      <text x="${x}" y="152" fill="#fff" font-size="13" font-family="Reem Kufi" text-anchor="middle" transform="rotate(-90 ${x} 152)">${names[i]}</text></g>`).join('')}
+      <text x="${x}" y="152" fill="#fff" font-size="13" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="middle" transform="rotate(-90 ${x} 152)">${names[i]}</text></g>`).join('')}
     <g data-k="6"><rect x="18" y="70" width="244" height="16" rx="4" fill="${G}"/><path d="M60 70a80 56 0 0 1 160 0z" fill="${T}"/><path d="M140 14v-8" stroke="${G}" stroke-width="4"/><circle cx="140" cy="6" r="5" fill="${G}"/></g>
   </svg>`;
 })();
@@ -102,10 +106,10 @@ const pillarsSvg = (() => {
 const ikhlasSvg = `<svg viewBox="0 0 300 240">
   <style>g[data-k]{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}g[data-k].on{opacity:1;transform:none}</style>
   <rect width="300" height="240" rx="20" fill="#0E4D4F"/>
-  <g data-k="0"><circle cx="150" cy="110" r="46" fill="none" stroke="${G}" stroke-width="3"/><text x="150" y="124" fill="#FFF6E0" font-size="40" font-family="Reem Kufi" text-anchor="middle">أحد</text></g>
+  <g data-k="0"><circle cx="150" cy="110" r="46" fill="none" stroke="${G}" stroke-width="3"/><text x="150" y="124" fill="#FFF6E0" font-size="40" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="middle">أحد</text></g>
   <g data-k="1">${[[40, 40], [260, 40], [40, 190], [260, 190], [150, 220]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12" fill="${TL}"/><path d="M${x} ${y}L${150 + (x - 150) * .45} ${110 + (y - 110) * .45}" stroke="#7CC9C9" stroke-width="2" stroke-dasharray="5 5"/>`).join('')}</g>
-  <g data-k="2"><text x="150" y="36" fill="#F2D28A" font-size="18" font-family="Reem Kufi" text-anchor="middle">لم يلد ولم يولد</text></g>
-  <g data-k="3"><text x="150" y="182" fill="#F2D28A" font-size="18" font-family="Reem Kufi" text-anchor="middle">لا مثيلَ له</text></g>
+  <g data-k="2"><text x="150" y="36" fill="#F2D28A" font-size="18" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="middle">لم يلد ولم يولد</text></g>
+  <g data-k="3"><text x="150" y="182" fill="#F2D28A" font-size="18" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="middle">لا مثيلَ له</text></g>
 </svg>`;
 
 S.content['1-islamic'] = {
@@ -119,7 +123,7 @@ S.content['1-islamic'] = {
     {name: 'الكعبة المشرّفة', render: el => {
       const box = document.createElement('div'); el.append(box);
       el.insertAdjacentHTML('afterbegin', '<p class="center" style="font-size:22px;margin-top:0"><b>الكعبةُ قِبلتُنا:</b> نتّجه إليها في صلاتنا. دوّر المجسم وتعرّف على بابها والحِجر ومقام إبراهيم.</p>');
-      ui().three(box, kaaba);
+      ui().three(box, kaaba, {dist: 12});
     }},
     {name: 'نردّد معاً', render: el => ui().poem(el, ['اللّٰهُ رَبُّنا', 'مُحمّدٌ نَبِيُّنا', 'الإسلامُ دينُنا', 'القرآنُ كِتابُنا', 'الكَعْبةُ قِبلتُنا', 'المُسلمونَ إخوانُنا', 'المُسلماتُ أخواتُنا', 'أنا مُسلمٌ أُطيعُ اللّٰهَ ورَسولَه', 'أنا أُحِبُّ اللّٰهَ ورَسولَهُ الكريم'], {title: 'هويّة المسلم', note: 'يردّد التلاميذ مع المعلّم، والسطر المضيء هو دورنا.'})},
     {name: 'نشاط: صِل', render: (el, c) => ui().match(el, identity.map(x => [x[0], x[1]]), {title: 'صِل الكلمة بما يناسبها', done: c.done})}
