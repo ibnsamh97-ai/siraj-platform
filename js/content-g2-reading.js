@@ -5,10 +5,10 @@ const S = window.SIRAJ, ui = () => S.ui, ar = n => String(n).replace(/\d/g, d =>
 const $ = (s, el) => el.querySelector(s);
 
 /* ── الإذاعة الصغيرة: التلميذ يقرأ النص ويسجّل صوته ثم يستمع لنفسه ── */
-S.ui.recorder = (el, lines, {title = 'الإذاعة الصغيرة 🎙️'} = {}) => {
+S.ui.recorder = (el, lines, {title = 'الإذاعة الصغيرة'} = {}) => {
   el.innerHTML = `<h3 class="center" style="font-size:30px;margin:0 0 6px">${title}</h3>
    <p class="note center">اقرأ السطر المضيء بصوتٍ واضح، ثم استمع لنفسك. المعلّم يختار «مذيع اليوم».</p>
-   <div class="poem rec-txt">${lines.map(l => `<div>${l}</div>`).join('')}</div>
+   <div class="poem rec-txt">${lines.map(l => `<div>${S.hem(l)}</div>`).join('')}</div>
    <div class="player"><button class="btn gold" id="rc">⏺ سجّل قراءتي</button><button class="btn ghost" id="nx">السطر التالي ←</button><button class="btn ghost" id="pl" disabled>▶ استمع لنفسي</button></div>
    <p class="note center" id="rs"></p>`;
   const ds = el.querySelectorAll('.rec-txt div'), rs = $('#rs', el), rc = $('#rc', el), pl = $('#pl', el);
@@ -68,7 +68,7 @@ const JUDGE = items => ({name: 'صواب أم خطأ', render: (el, c) => ui().j
 const ORDER = items => ({name: 'رتّب الأحداث', render: (el, c) => ui().order(el, items, {title: 'رتّب أحداث القصة', done: c.done})});
 const MATCH = (pairs, title = 'صِل') => ({name: 'صِل', render: (el, c) => ui().match(el, pairs, {title, done: c.done})});
 const REC = lines => ({name: 'الإذاعة الصغيرة', render: el => ui().recorder(el, lines)});
-const POEM = (title, lines) => [{name: 'نردّد المحفوظة', lines, render: el => ui().poem(el, lines, {title})}, {name: 'أحفظ وأسجّل', render: el => ui().recorder(el, lines, {title: 'أُسمِعُ المحفوظة 🎙️'})}];
+const POEM = (title, lines) => [{name: 'نردّد المحفوظة', lines, render: el => ui().poem(el, lines, {title})}, {name: 'أحفظ وأسجّل', render: el => ui().recorder(el, lines, {title: 'أُسمِعُ المحفوظة'})}];
 const STORY = (scenes, cast) => ({name: 'القصة المتحركة', render: el => ui().story(el, scenes, {cast})});
 const SCENES = sc => ({name: 'القصة مصوّرة', render: el => ui().explain(el, sc.map(([e, t]) => [`<div class="xbig">${e.split(' ').map(x => `<span>${x}</span>`).join('')}</div>`, t]))});
 const QA = items => ({name: 'نتحاور', render: el => ui().qa(el, items)});

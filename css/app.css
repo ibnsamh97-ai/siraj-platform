@@ -389,7 +389,7 @@ body.board main{max-width:none}
 .m-bub:empty{display:none}
 
 /* ===== الهاتف ===== */
-html,body{overflow-x:hidden}
+html{overflow-x:clip}body{overflow-x:clip}
 img,svg,canvas,video{max-width:100%}
 @media(max-width:600px){
 .top{gap:8px;padding:8px 10px}
@@ -638,4 +638,28 @@ h1,h2{font-family:var(--fh);font-weight:800}
  .lesson .tabs,.lesson nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
  .welcome{padding:20px!important}.welcome h1{font-size:26px}
  main{padding-inline:12px}
+}
+/* film stage must not inherit the lesson .stage box */
+.film .stage{min-height:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:hidden}
+@media(max-width:700px){
+ .top{flex-wrap:wrap;row-gap:6px}
+ .top>.plusbar{order:9;flex:1 0 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding-bottom:2px}
+ .top>.plusbar::-webkit-scrollbar{display:none}
+ .top>.plusbar button{flex:none;padding:5px 12px;font-size:14px;min-height:34px}
+ .crumbs{flex:1 1 0}
+}
+@media(max-width:700px){
+ main{padding-bottom:110px}
+ .lesson .stage{padding:10px;border-radius:18px;min-height:0}
+ .film .ttl{font-size:13px;padding:3px 10px}
+ .film .ctl button{min-width:44px;min-height:42px}
+}
+.order .slot .num{font-size:13px!important}
+.poem .h+.h::before{content:" … ";color:var(--gold)}
+@media(max-width:700px){
+ .poem{columns:1;font-size:calc(22px*var(--fs));line-height:1.8}
+ .poem div{padding:8px 6px;margin-bottom:6px;border-bottom:1px dashed var(--line)}
+ .poem .h{display:block}.poem .h+.h::before{content:none}
+ .poem .h+.h{color:color-mix(in srgb,var(--ink) 80%,var(--teal))}
+ .mascot{width:48px!important}
 }

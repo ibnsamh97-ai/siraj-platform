@@ -43,7 +43,7 @@ addEventListener('siraj:shell', () => {
   const b = document.createElement('div'); b.className = 'plusbar';
   b.innerHTML = `<button data-h="search">بحث</button>${me()?.role === 'student' ? '<button data-h="daily">تحدّي اليوم</button><button data-h="review">مراجعتي</button>' : '<button data-h="daily">تحدّي الصف</button>'}<button data-h="about">عن المنصّة</button>`;
   b.querySelectorAll('button').forEach(x => x.onclick = () => location.hash = x.dataset.h);
-  tools.prepend(b);
+  tools.before(b);
 });
 addEventListener('siraj:shell', () => setTimeout(go, 30));
 

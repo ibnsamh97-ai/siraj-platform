@@ -57,20 +57,121 @@ const roleWhy = {
   parent: 'يتابع ابنه: ماذا أنجز، أين يحتاج مراجعة، وكيف يساعده في البيت.'
 };
 
+
+/* ---------- landing (welcome page) ---------- */
+const ico = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const leafIco = ico('<path d="M10 38C10 20 22 10 40 10c0 18-10 30-28 28z"/><path d="M10 38 28 20"/>');
+const globeIco = ico('<circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c-8 9-8 21 0 30M24 9c8 9 8 21 0 30"/>');
+const ficon = {
+  film: ico('<rect x="6" y="10" width="36" height="26" rx="4"/><path d="M21 18v10l8-5z" fill="currentColor"/><path d="M14 42h20"/>'),
+  quran: ico('<path d="M24 14c-5-4-11-4-17-2v24c6-2 12-2 17 2 5-4 11-4 17-2V12c-6-2-12-2-17 2z"/><path d="M24 14v24"/><path d="M33 19a4 4 0 1 0 2 6 3 3 0 1 1-2-6z" fill="currentColor" stroke="none"/>'),
+  play: ico('<path d="M18 8h8v5a3 3 0 1 0 6 0V8h8v12h-5a3 3 0 1 0 0 6h5v14H28v-5a3 3 0 1 0-6 0v5H8V26h5a3 3 0 1 0 0-6H8V8z"/>'),
+  book: ico('<path d="M10 8h22a6 6 0 0 1 6 6v26H16a6 6 0 0 1-6-6z"/><path d="M10 34a6 6 0 0 1 6-6h22M18 16h12M18 22h8"/>'),
+  star: ico('<path d="m24 7 5 11 12 1.4-9 8.2 2.6 11.8L24 33.5 13.4 39.4 16 27.6l-9-8.2L19 18z"/>'),
+  device: ico('<rect x="5" y="10" width="28" height="19" rx="2"/><path d="M2 33h34"/><rect x="34" y="18" width="11" height="20" rx="2"/><path d="M38.5 34h2"/>')};
+const lantern = () => `<svg class="lantern" viewBox="0 0 300 470">
+  <defs><radialGradient id="lgGlass" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#FFD978"/><stop offset="1" stop-color="#E08A2C"/></radialGradient>
+    <linearGradient id="lgBrass" x1="0" x2="1"><stop offset="0" stop-color="#8A5B14"/><stop offset=".35" stop-color="#F2C766"/><stop offset=".6" stop-color="#D49A35"/><stop offset="1" stop-color="#7A4E10"/></linearGradient>
+    <linearGradient id="lgSide" x1="0" x2="1"><stop offset="0" stop-color="#C9792A"/><stop offset="1" stop-color="#F6C25A"/></linearGradient>
+    <radialGradient id="lgHalo"><stop offset="0" stop-color="#FFD978" stop-opacity=".75"/><stop offset=".4" stop-color="#F3B33F" stop-opacity=".28"/><stop offset="1" stop-color="#F3B33F" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lgFlame" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#FFF1A8"/><stop offset=".75" stop-color="#FFB534"/><stop offset="1" stop-color="#F06A1E"/></radialGradient>
+    <pattern id="lgLat" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 0 22 11 11 22 0 11z M11 5 17 11 11 17 5 11z" fill="none" stroke="#9A6417" stroke-width="1.4" opacity=".55"/></pattern></defs>
+  <g class="rays">${Array.from({length: 12}, (_, i) => `<path d="M150 270 L${150 + 230 * Math.cos(i * Math.PI / 6 - .05)} ${270 + 230 * Math.sin(i * Math.PI / 6 - .05)} L${150 + 230 * Math.cos(i * Math.PI / 6 + .05)} ${270 + 230 * Math.sin(i * Math.PI / 6 + .05)}Z"/>`).join('')}</g>
+  <circle class="halo" cx="150" cy="270" r="170" fill="url(#lgHalo)"/>
+  <path d="M150 0v38" stroke="#C9962E" stroke-width="3" stroke-dasharray="6 4"/>
+  <g class="lan">
+    <circle cx="150" cy="48" r="11" fill="none" stroke="url(#lgBrass)" stroke-width="5"/>
+    <path d="M150 58v12" stroke="#B8862B" stroke-width="5"/>
+    <path d="M150 66c-32 6-52 30-60 62h120c-8-32-28-56-60-62z" fill="url(#lgBrass)"/>
+    <path d="M150 74c-20 6-34 24-40 46" fill="none" stroke="#FFE7A0" stroke-width="3" opacity=".6"/>
+    <rect x="80" y="126" width="140" height="16" rx="4" fill="url(#lgBrass)"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${92 + i * 23}" cy="134" r="3" fill="#7A4E10"/>`).join('')}
+    <path d="M86 142h22v206H86l-12-14V156z" fill="url(#lgSide)" opacity=".8"/><path d="M214 142h-22v206h22l12-14V156z" fill="url(#lgSide)" opacity=".55"/>
+    <path d="M108 142h84v206h-84z" fill="url(#lgGlass)"/>
+    <path d="M108 142h84v206h-84z M86 142h22v206H86z M192 142h22v206h-22z" fill="url(#lgLat)"/>
+    <path d="M118 340V196q32-46 64 0v144" fill="none" stroke="#9A6417" stroke-width="3" opacity=".7"/>
+    <g class="flame"><path d="M150 214c14 18 22 32 22 46a22 22 0 0 1-44 0c0-14 8-28 22-46z" fill="url(#lgFlame)"/><path d="M150 238c6 8 9 14 9 20a9 9 0 0 1-18 0c0-6 3-12 9-20z" fill="#fff"/></g>
+    <path d="M86 142h128M86 348h128" stroke="#7A4E10" stroke-width="3"/>
+    <path d="M108 142v206M192 142v206" stroke="url(#lgBrass)" stroke-width="7"/><path d="M86 142v206M214 142v206" stroke="#9A6417" stroke-width="4"/>
+    <path d="M72 348h156l-18 26H90z" fill="url(#lgBrass)"/>
+    <path d="M100 374h100l-14 22h-72z" fill="#9A6417"/>
+    <path d="M136 396h28l-6 18h-16z" fill="url(#lgBrass)"/><circle cx="150" cy="422" r="7" fill="url(#lgBrass)"/>
+  </g>
+  <g class="sparks">${[[118, 0], [176, .9], [140, 1.8], [196, 2.6], [104, 3.3], [162, 4.1]].map(([x, d]) => `<circle cx="${x}" cy="200" r="${2 + (x % 3)}" style="animation-delay:${d}s"/>`).join('')}</g>
+</svg>`;
+function landingFx() {
+  const root = $('.landing'); if (!root) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('[data-to]').forEach(b => b.onclick = e => { e.preventDefault(); $('#' + b.dataset.to)?.scrollIntoView({behavior: rm ? 'auto' : 'smooth', block: b.dataset.to === 'l-form' ? 'center' : 'start'}); });
+  const nav = $('.lnav', root); const onS = () => nav.classList.toggle('on', scrollY > 40); addEventListener('scroll', onS, {passive: true}); onS();
+  const count = el => { const n = +el.dataset.n, t0 = performance.now(), dur = rm ? 0 : 1400;
+    const f = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; el.textContent = ar(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  let filmOn = false;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
+    if (el.dataset.n) count(el); else el.classList.add('in');
+    if (el.classList.contains('dwrap') && !filmOn) { filmOn = true; demoFilm(); } }), {threshold: .18});
+  root.querySelectorAll('.rv,[data-n]').forEach(el => io.observe(el));
+}
+function demoFilm() {
+  const box = $('#demoFilm'); if (!box) return;
+  const L = (S.content['4-math'] || {})[3], st = L?.steps.find(x => x.name === 'فيلم الشرح');
+  if (st) try { st.render(box, {done() {}}); } catch (e) {}
+}
+
 function login() {
   const recent = store.get('profiles', []);
   let role = 'teacher';
-  app.innerHTML = `<div class="login">
-    <section class="brand">${pat}
-      <div>
-        <svg class="mark" viewBox="0 0 100 100"><use href="#logo"/></svg>
-        <h1>سِراج</h1>
-        <p class="sub">المنهج العراقي للمرحلة الابتدائية، كتباً حيّةً تُعرض على السبورة الذكية: تلاواتٌ بأصوات كبار القرّاء، ورسومٌ تتحرك وتشرح، ومجسماتٌ تُدار باللمس.</p>
-        <p class="verse">﴿ وَدَاعِيًا إِلَى اللَّهِ بِإِذْنِهِ وَسِرَاجًا مُّنِيرًا ﴾</p>
+  const nLessons = Object.values(S.content).reduce((a, c) => a + Object.keys(c).length, 0);
+  const subs = Object.entries(S.subjects);
+  const feat = [
+    ['film', 'أفلام شرح متحركة', 'كل درس يبدأ بفيلم قصير مرسوم بالكود: سبورة تكتب، ومجسّمات تدور، وقصص تتحرّك، حتى تصل الفكرة بلا عناء.'],
+    ['quran', 'تلاوة بأصوات كبار القرّاء', 'السور والآيات بصوت الحصري والمنشاوي وعبد الباسط، تتلوّن الكلمة مع صوت القارئ آيةً آية.'],
+    ['play', 'أنشطة وألعاب باللمس', 'صنّف، ورتّب، وطابق، واختر الجواب. أنشطة مصمَّمة لأصابع الصغار وللسبورة الذكية.'],
+    ['book', 'صفحات الكتاب نفسها', 'صفحات كتاب وزارة التربية حاضرة داخل كل درس، فلا يضيع الطالب بين الكتاب والشاشة.'],
+    ['star', 'نجوم وأوسمة وشهادات', 'يجمع الطالب النجوم ويرتقي في المستويات، ويحصل على شهادة يطبعها حين يتقن كتابه.'],
+    ['device', 'سبورة وهاتف ولابتوب', 'يعمل في المتصفّح مباشرة دون تنزيل، ويتّسع للسبورة الذكية ويصغر للهاتف.']];
+  const roleCard = {
+    teacher: ['حصّة جاهزة للعرض', 'يفتح الدرس على السبورة الذكية بوضع العرض وملء الشاشة، ويشارك الصف في الترديد والأنشطة.'],
+    student: ['رحلة تعلّم ممتعة', 'يتعلّم وحده بخطوات قصيرة، يسمع ويحفظ ويلعب، ويكمل من حيث توقّف.'],
+    parent: ['متابعة مطمئنة', 'يرى ما أنجزه ابنه وما يحتاج مراجعة، مع نصائح بسيطة للمذاكرة في البيت.']};
+  app.innerHTML = `<div class="landing">
+    <header class="lnav"><a class="lg" href="#login" aria-label="سراج"><svg viewBox="0 0 100 100"><use href="#logo"/></svg><b>سِراج</b></a>
+      <nav><a href="#" data-to="l-demo">جولة</a><a href="#" data-to="l-feat">المزايا</a><a href="#" data-to="l-roles">لمن؟</a><a href="#" data-to="l-books">الكتب</a></nav>
+      <button class="btn gold sm" data-to="l-form">ادخل الآن</button></header>
+    <section class="lhero">${pat}<i class="glow g1"></i><i class="glow g2"></i>
+      <div class="lh-txt">
+        <span class="eyebrow">المنهج العراقي · المرحلة الابتدائية</span>
+        <h1>تعلّمٌ يُضيء<br><em>كما يُضيء السِّراج</em></h1>
+        <p>كل كتب الصفوف من الأول إلى السادس، دروساً حيّة بين يديك: أفلام شرح متحركة، وتلاوات بأصوات كبار القرّاء، وأنشطة يلعبها الطالب بيده.</p>
+        <div class="row"><button class="btn gold lg" data-to="l-form">ابدأ التعلّم مجاناً</button><button class="btn ghost light lg" data-to="l-demo">شاهد درساً</button></div>
+        <ul class="lstats"><li><b data-n="6">٠</b>صفوف</li><li><b data-n="${Object.keys(S.content).length}">٠</b>كتاباً</li><li><b data-n="${nLessons}">٠</b>درساً تفاعلياً</li><li><b data-n="3">٠</b>قرّاء</li></ul>
       </div>
-      <div class="facts"><div><b>٦</b>صفوف</div><div><b>٣٤</b>كتاباً</div><div><b>٣</b>قرّاء</div></div>
+      <div class="lh-art" aria-hidden="true">${lantern()}
+        <span class="orb o1">ب</span><span class="orb o2">٣+٢</span><span class="orb o3" dir="ltr">ABC</span><span class="orb o4">${leafIco}</span><span class="orb o5">${globeIco}</span>
+      </div>
+      <button class="scrolld" data-to="l-demo" aria-label="انزل"><i></i></button>
     </section>
-    <section class="form">
+    <section class="lsec ldemo" id="l-demo">
+      <div class="lhd rv"><span class="eyebrow">جولة سريعة</span><h2>درسٌ يتحرّك أمام عينيك</h2><p>هذا فيلم حقيقي من درس «الأعداد ضمن الملايين» للصف الرابع، يعمل الآن كما يراه الطالب.</p></div>
+      <div class="dwrap rv"><div class="laptop"><div class="scr" id="demoFilm"></div><i class="base"></i></div>
+        <ol class="dsteps"><li><b>١</b><div><h4>شاهِد</h4><p>فيلم قصير يشرح الفكرة بالرسم والحركة.</p></div></li><li><b>٢</b><div><h4>تفاعَل</h4><p>نشاط تلمسه بيدك: رتّب، صنّف، طابِق.</p></div></li><li><b>٣</b><div><h4>اختبِر نفسك</h4><p>أسئلة قصيرة تمنحك النجوم حين تتقن.</p></div></li></ol></div>
+    </section>
+    <section class="lsec lfeat" id="l-feat">
+      <div class="lhd rv"><span class="eyebrow">لماذا سراج؟</span><h2>كل ما يحتاجه الدرس، في مكان واحد</h2></div>
+      <div class="fgrid">${feat.map(([ic, t, d], i) => `<article class="fcard rv" style="--d:${i * 80}ms"><i class="fic">${ficon[ic]}</i><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+    </section>
+    <section class="lsec lroles" id="l-roles">
+      <div class="lhd rv"><span class="eyebrow">لمن صُمّمت؟</span><h2>للمعلّم والطالب ووليّ الأمر</h2></div>
+      <div class="rgrid">${Object.keys(roleName).map((r, i) => `<button class="rcard rv" style="--d:${i * 100}ms" data-pick="${r}"><i class="ric">${roleIcon[r]}</i><span class="tag">${roleName[r]}</span><h3>${roleCard[r][0]}</h3><p>${roleCard[r][1]}</p><span class="go">ادخل بصفة ${roleName[r]} ←</span></button>`).join('')}</div>
+    </section>
+    <section class="lsec lbooks" id="l-books">
+      <div class="lhd rv"><span class="eyebrow">المكتبة</span><h2>كتب المنهج كلّها، كتاباً كتاباً</h2></div>
+      <div class="marq rv"><div class="mtrack">${[0, 1].map(() => subs.map(([k, sub]) => `<div class="mb" style="--c:${sub.color}">${S.art ? S.art('cov-' + k) : ''}<b>${sub.short}</b></div>`).join('')).join('')}</div></div>
+    </section>
+    <section class="lstart">${pat}
+      <div class="ls-side rv"><svg class="mark" viewBox="0 0 100 100"><use href="#logo"/></svg><h2>جاهز تبدأ؟</h2>
+        <p class="verse">﴿ وَدَاعِيًا إِلَى اللَّهِ بِإِذْنِهِ وَسِرَاجًا مُّنِيرًا ﴾</p><p class="sub">اختر صفتك واكتب اسمك، ويُحفظ تقدّمك على هذا الجهاز.</p></div>
+    <section class="form rv" id="l-form">
       <div><h2>أهلاً بك</h2><p>اختر صفتك وادخل باسمك.</p></div>
       <div class="roles" role="group" aria-label="الصفة">
         ${Object.keys(roleName).map(r => `<button class="role" data-role="${r}" aria-pressed="${r === role}">${roleIcon[r]}${roleName[r]}</button>`).join('')}
@@ -81,13 +182,17 @@ function login() {
       <button class="btn" id="go" disabled>دخول ←</button>
       ${recent.length ? `<div><label>دخلت سابقاً</label><div class="recent">${recent.map((p, i) => `<button class="chip" data-p="${i}">${esc(p.name)} · ${roleName[p.role]}</button>`).join('')}</div></div>` : ''}
       <p class="note">التقدّم يُحفظ على هذا الجهاز.</p>
-    </section></div>`;
+    </section>    </section>
+    <footer class="lfoot"><span><svg viewBox="0 0 100 100"><use href="#logo"/></svg> سِراج · منصة المنهج العراقي التفاعلية</span><span>تطوير: مؤمن العبيدي</span></footer>
+  </div>`;
+  landingFx();
   const nm = $('#nm'), go = $('#go');
   app.querySelectorAll('.role').forEach(b => b.onclick = () => {
     role = b.dataset.role; app.querySelectorAll('.role').forEach(x => x.setAttribute('aria-pressed', x === b));
     $('#why').textContent = roleWhy[role];
     $('#nmL').textContent = role === 'parent' ? 'اسم وليّ الأمر' : role === 'teacher' ? 'اسم المعلّم' : 'اسم الطالب';
   });
+  app.querySelectorAll('[data-pick]').forEach(c => c.onclick = () => { app.querySelector(`.role[data-role="${c.dataset.pick}"]`).click(); $('#l-form').scrollIntoView({behavior: 'smooth', block: 'center'}); setTimeout(() => nm.focus({preventScroll: true}), 600); });
   nm.oninput = () => go.disabled = !nm.value.trim();
   const enter = p => {
     me = p; store.set('me', p);
@@ -394,9 +499,10 @@ S.ui.motion = (el, svg, lines, {auto = true} = {}) => {
 };
 
 /* Lines that light up one after another (for chanting together) */
+S.hem = l => String(l).includes('…') ? String(l).split(/\s*…\s*/).map(x => `<span class="h">${x}</span>`).join('') : l;
 S.ui.poem = (el, lines, {title, note} = {}) => {
   el.innerHTML = `${title ? `<h3 class="center" style="font-size:32px;margin-bottom:6px">${title}</h3>` : ''}${note ? `<p class="note center">${note}</p>` : ''}
-    <div class="poem">${lines.map(l => `<div>${l}</div>`).join('')}</div>
+    <div class="poem">${lines.map(l => `<div>${S.hem(l)}</div>`).join('')}</div>
     <div class="player"><button class="btn gold" id="pp">▶ نردّد معاً</button>${sayBtn(lines.join('. '))}</div>`;
   let tm;
   $('#pp', el).onclick = () => {
