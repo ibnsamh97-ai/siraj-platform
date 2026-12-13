@@ -68,7 +68,7 @@ const JUDGE = items => ({name: 'صواب أم خطأ', render: (el, c) => ui().j
 const ORDER = items => ({name: 'رتّب الأحداث', render: (el, c) => ui().order(el, items, {title: 'رتّب أحداث القصة', done: c.done})});
 const MATCH = (pairs, title = 'صِل') => ({name: 'صِل', render: (el, c) => ui().match(el, pairs, {title, done: c.done})});
 const REC = lines => ({name: 'الإذاعة الصغيرة', render: el => ui().recorder(el, lines)});
-const POEM = (title, lines) => [{name: 'نردّد المحفوظة', render: el => ui().poem(el, lines, {title})}, {name: 'أحفظ وأسجّل', render: el => ui().recorder(el, lines, {title: 'أُسمِعُ المحفوظة 🎙️'})}];
+const POEM = (title, lines) => [{name: 'نردّد المحفوظة', lines, render: el => ui().poem(el, lines, {title})}, {name: 'أحفظ وأسجّل', render: el => ui().recorder(el, lines, {title: 'أُسمِعُ المحفوظة 🎙️'})}];
 const STORY = (scenes, cast) => ({name: 'القصة المتحركة', render: el => ui().story(el, scenes, {cast})});
 const SCENES = sc => ({name: 'القصة مصوّرة', render: el => ui().explain(el, sc.map(([e, t]) => [`<div class="xbig">${e.split(' ').map(x => `<span>${x}</span>`).join('')}</div>`, t]))});
 const QA = items => ({name: 'نتحاور', render: el => ui().qa(el, items)});

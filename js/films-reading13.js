@@ -34,11 +34,20 @@ const talk = (topic, kind) => { const sc = S.sceneFor?.(topic), art = sc ? S.sce
     sh(BB('', [['ماذا أرى؟', G], ['ماذا أفعل؟', P], ['بماذا أشعر؟', B]]), 'نجيب عن الأسئلة بجمل تامّة: أرى… ، أفعل… ، أشعر…'),
     sh(BB('', [['البداية'], ['الوسط'], ['الخاتمة', G]]), kind === 'w' ? 'نرتّب أفكارنا: جملة تبدأ الموضوع، ثمّ التفاصيل، ثمّ جملة تختم.' : 'نتكلّم بصوت واضح، وننتظر دورنا، ونحترم رأي زملائنا.')]; };
 
-const add = (key, fn) => { const C = S.content[key]; if (!C) return; (S.lessons[key] || []).forEach((l, i) => { const L = C[i + 1]; if (!L || L.steps.some(s => s.name === 'فيلم الشرح')) return; const shots = fn(l); if (shots?.length) L.steps.splice(1, 0, {name: 'فيلم الشرح', render: el => S.film(el, shots, {title: l.t})}); }); };
+const add = (key, fn) => { const C = S.content[key]; if (!C) return; (S.lessons[key] || []).forEach((l, i) => { const L = C[i + 1]; if (!L || L.steps.some(s => s.name === 'فيلم الشرح')) return; const shots = fn(l, L); if (shots?.length) L.steps.splice(1, 0, {name: 'فيلم الشرح', render: el => S.film(el, shots, {title: l.t})}); }); };
 add('1-reading', l => {
   const m = l.t.match(/^حرف (.)$/); if (m) { const w = (l.g.match(/يقرأ: ([^.]*)/) || [, ''])[1].split(/[،,]\s*/).filter(Boolean); return letterFilm(m[1], w); }
   if (SPECIAL[l.t]) return SPECIAL[l.t];
   if (/الاستماع والمحادثة/.test(l.t)) return talk(l.t.split(':')[0], 'c');
 });
 for (const k of ['2-reading', '3-reading']) add(k, l => { const m = l.t.match(/^(المحادثة|التعبير الكتابي): (.*)$/); if (m) return talk(m[2], m[1] === 'المحادثة' ? 'c' : 'w'); });
+
+const poemFilm = (title, lines) => { const name = title.replace(/^نشيد\s*|\s*\(محفوظة\)/g, ''), sc = S.sceneFor?.(name), art = sc ? S.scene(sc).replace(/<svg\b/, '<svg x="430" y="200" width="740" height="480"') : '';
+  const out = [sh(BB(art, [[name, G, 110]]), `نشيد «${name}»: نستمع أولاً، ثمّ نردّد معاً بصوت جميل.`)];
+  (lines || []).forEach((ln, i) => { const [a, b] = ln.split(/\s*…\s*/); out.push(sh(BB('', b ? [[a, B, 84], [b, G, 84]] : [[a, B, 84]]), `البيت ${['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'][i] || ''}: نقرؤه ببطء ونفهم معناه.`)); });
+  if (!lines) out.push(sh(BB('', [['نستمع', B], ['نردّد', G], ['نحفظ', P]]), 'نفتح الكتاب على صفحة النشيد، يقرأ المعلّم ونردّد بعده بيتاً بيتاً.'));
+  out.push(sh(BB('', [['أحفظ البيت', G], ['ثمّ أُسمِعه', B]]), 'نكرّر كلّ بيت ثلاث مرات حتى نحفظه، ثمّ نسجّل أصواتنا.'));
+  return out; };
+add('1-reading', l => /^نشيد/.test(l.t) ? poemFilm(l.t) : null);
+for (const k of ['2-reading', '3-reading']) { add(k, (l, L) => { if (!/محفوظة|نشيد/.test(l.t)) return; const st = L.steps.find(s => s.lines); return poemFilm(l.t, st?.lines); }); }
 }
