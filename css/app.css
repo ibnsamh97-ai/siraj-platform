@@ -628,3 +628,14 @@ h1{font-size:clamp(22px,7vw,36px)}
 .btn:active{transform:translateY(2px);box-shadow:0 4px 8px -6px rgba(0,0,0,.45),inset 0 -2px 0 rgba(0,0,0,.14)}
 h1,h2{font-family:var(--fh);font-weight:800}
 @media(max-width:700px){.books{grid-template-columns:1fr 1fr;gap:16px}.book .cover{height:130px}.book .cover h3{font-size:20px;bottom:6px}.book .meta{padding:10px 12px 12px}.book .meta b{font-size:15px}.book .tag{font-size:12px}}
+/* phone + readability fixes */
+.quick button .tag,.ls .k{background:color-mix(in srgb,var(--gold) 18%,var(--card));color:var(--ink,#1d2b28);padding:2px 10px;border-radius:999px;align-self:flex-start;font-weight:600}
+.welcome .tag{background:rgba(255,255,255,.14);padding:3px 12px;border-radius:999px}
+@media(max-width:700px){
+ header.top .plusbar{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+ header.top .plusbar button{flex:none;padding:6px 11px;font-size:14px}
+ .map.path .ls{margin-inline:0!important;transform:none!important;width:100%}
+ .lesson .tabs,.lesson nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+ .welcome{padding:20px!important}.welcome h1{font-size:26px}
+ main{padding-inline:12px}
+}

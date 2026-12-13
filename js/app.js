@@ -153,8 +153,8 @@ function homeStudent() {
         ${next ? `<button class="btn ${last ? 'ghost light' : 'gold'}" onclick="location.hash='${next.h}'">الدرس التالي: ${next.t}</button>` : ''}</div></div>
       <div class="score"><div><b>${ar(stars)}</b><span>نجمة</span></div><div><b>${ar(done)}</b><span>درساً أكملتُه</span></div></div>
     </section>
-    <h2 class="sec">دروسي</h2>
-    <div class="quick">${ready.map(l => `<button class="${p[l.key] ? 'did' : ''}" onclick="location.hash='${l.h}'"><span class="tag">${l.sub}</span><b>${l.t}</b><span class="stars">${'★'.repeat(p[l.key] || 0)}${'☆'.repeat(3 - (p[l.key] || 0))}</span></button>`).join('')}</div>`);
+    <h2 class="sec">كتبي</h2>
+    ${booksGrid(n)}`);
 }
 
 function homeParent() {
@@ -177,18 +177,23 @@ function homeParent() {
     <ol class="how wide"><li><b>اسمعا معاً</b>شغّل التلاوة واطلب منه أن يردّد بعد القارئ، ثم كرّر الآية ثلاث مرات.</li><li><b>دعه يحاول</b>في الأنشطة والاختبار؛ النجوم تشجعه على الإعادة حتى يتقن.</li><li><b>راجع الضعيف</b>الدروس في عمود «يحتاج مراجعة» حصل فيها على نجمة واحدة.</li></ol>`);
 }
 
-function grade(n) {
-  const g = S.grades.find(x => x.n === n); if (!g) return home();
-  const p = prog();
-  shell(`<a href="#home">الصفوف</a> ‹ الصف ${g.name}`, `<div class="hero"><div><h1>الصف ${g.name} الابتدائي</h1><p>اختر الكتاب</p></div></div>
-    <div class="books">${Object.entries(g.books).map(([k, pages]) => {
+function booksGrid(n) {
+  const g = S.grades.find(x => x.n === n), p = prog();
+  return `<div class="books">${Object.entries(g.books).map(([k, pages]) => {
       const sub = S.subjects[k], key = n + '-' + k, ls = S.lessons[key] || [], built = S.content[key] ? Object.keys(S.content[key]).length : 0;
       const done = ls.filter((_, i) => p[key + '-' + (i + 1)]).length;
       return `<button class="book" style="--c:${sub.color}" onclick="location.hash='g${n}-${k}'">
         <div class="cover">${S.art ? S.art("cov-" + k) : pat}<h3>${sub.short}</h3><i class="spine"></i><i class="edge"></i></div>
         <div class="meta"><b>${sub.name}</b><span class="tag ${built ? 'on' : ''}">${built ? ar(built) + ' دروس تفاعلية جاهزة' : 'قيد الإعداد'} · ${ar(pages)} صفحة</span>
         ${ls.length ? `<div class="pbar"><i style="width:${done / ls.length * 100}%"></i></div>` : ''}</div></button>`;
-    }).join('')}</div>`);
+    }).join('')}</div>`;
+}
+
+function grade(n) {
+  const g = S.grades.find(x => x.n === n); if (!g) return home();
+  const p = prog();
+  shell(`<a href="#home">الصفوف</a> ‹ الصف ${g.name}`, `<div class="hero"><div><h1>الصف ${g.name} الابتدائي</h1><p>اختر الكتاب</p></div></div>
+    ${booksGrid(n)}`);
 }
 
 function book(n, k) {
