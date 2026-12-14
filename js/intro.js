@@ -23,14 +23,15 @@
       <g class="bk"><path d="M60 112c14-6 28-6 40 2 12-8 26-8 40-2v26c-14-6-28-6-40 2-12-8-26-8-40-2z" fill="#FFF8E6" stroke="#E3B451" stroke-width="3" stroke-linejoin="round"/><path d="M100 114v26" stroke="#E3B451" stroke-width="3"/><path d="M70 122c8-3 15-3 22 0M70 129c8-3 15-3 22 0M108 122c7-3 14-3 22 0M108 129c7-3 14-3 22 0" stroke="#C9A45A" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
     </svg>
     <h1>سِراج</h1>
-    <p class="tl">نورٌ يُضيء طريق التعلّم</p>
+    <p class="itl">نورٌ يُضيء طريق التعلّم</p>
     <p class="vs">﴿ وَسِرَاجًا مُّنِيرًا ﴾</p>
   </div>
+  <p class="by"><span>تصميم وتطوير</span> <b>مؤمن العبيدي</b></p>
   <button class="skip" type="button">تخطّي</button>
   <div class="bar"><i></i></div>`;
   document.body.appendChild(d);
   let done = false;
   const end = () => { if (done) return; done = true; d.classList.add('out'); setTimeout(() => d.remove(), 950); removeEventListener('keydown', end); };
   d.addEventListener('click', end); addEventListener('keydown', end);
-  setTimeout(end, rm ? 700 : 3600);
+  setTimeout(end, rm ? 700 : 4100);
 })();

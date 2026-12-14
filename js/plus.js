@@ -59,7 +59,7 @@ function about(m) {
     <div style="position:relative"><span class="tag">مطوّر المنصّة ومؤسّسها</span><h1>مؤمن العبيدي</h1>
       <p>صمّم منصّة <b>سِراج</b> لتكون رفيق المعلّم على السبورة الذكية، ورفيق التلميذ في البيت: المنهج العراقي الابتدائي كاملاً، من الصفّ الأوّل إلى السادس، بصورة دروس تفاعلية تُرى وتُسمع وتُلمس.</p>
       <p>الفكرة بسيطة: الطفل يفهم حين يرى الفكرة تتحرّك أمامه، ويحفظ حين يشارك، ويثبت ما تعلّمه حين يختبر نفسه ويرى تقدّمه.</p>
-      <blockquote>﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</blockquote></div>
+      <blockquote>﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</blockquote>${S.social?.() || ''}</div>
   </section>
   <div class="nums"><div><b>${ar(6)}</b><span>صفوف</span></div><div><b>${ar(books)}</b><span>كتاباً تفاعلياً</span></div><div><b>${ar(L.length)}</b><span>درساً جاهزاً</span></div><div><b>${ar(7)}</b><span>مواد دراسية</span></div></div>
   <h2 class="sec">ماذا تقدّم سِراج؟</h2>
@@ -75,6 +75,7 @@ function about(m) {
     <div><b>يعمل على كلّ جهاز</b>السبورة الذكية والحاسوب والهاتف، بالعربية ومن اليمين إلى اليسار.</div>
   </div>
   <p class="note center" style="margin:30px 0">منصّة سِراج — تطوير مؤمن العبيدي · ${ar(new Date().getFullYear())}</p></div>`;
+  S.fxSocial?.(m);
 }
 
 function search(m) {

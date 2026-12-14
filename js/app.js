@@ -58,6 +58,43 @@ const roleWhy = {
 };
 
 
+
+/* ---------- المطوّر وحساباته ---------- */
+S.dev = {name: 'مؤمن العبيدي', ig: 'os_iraq0', igUrl: 'https://www.instagram.com/os_iraq0/', fbUrl: 'https://www.facebook.com/share/1ENNNmtozs/?mibextid=wwXIfr'};
+S.icoIG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.35" fill="currentColor"/></svg>';
+S.icoFB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21.5v-7.9h2.7l.4-3.1h-3.1V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.7v3.1h2.7v7.9z"/></svg>';
+S.social = (mini = false) => mini
+  ? `<span class="soc mini"><a class="sb ig" href="${S.dev.igUrl}" target="_blank" rel="noopener" aria-label="إنستغرام ${S.dev.name}">${S.icoIG}</a><a class="sb fb" href="${S.dev.fbUrl}" target="_blank" rel="noopener" aria-label="فيسبوك ${S.dev.name}">${S.icoFB}</a></span>`
+  : `<div class="soc"><a class="sb ig" href="${S.dev.igUrl}" target="_blank" rel="noopener" aria-label="حساب إنستغرام: ${S.dev.ig}"><i>${S.icoIG}</i><span><small>تابعني على إنستغرام</small><b dir="ltr">@${S.dev.ig}</b></span></a>
+     <a class="sb fb" href="${S.dev.fbUrl}" target="_blank" rel="noopener" aria-label="صفحة فيسبوك: ${S.dev.name}"><i>${S.icoFB}</i><span><small>تواصل معي على</small><b>فيسبوك</b></span></a></div>`;
+S.fxSocial = root => {
+  const fine = matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.soc:not(.mini) .sb').forEach(a => {
+    a.addEventListener('pointerdown', e => { const r = a.getBoundingClientRect(), w = document.createElement('em'); w.className = 'rip';
+      w.style.left = e.clientX - r.left + 'px'; w.style.top = e.clientY - r.top + 'px'; a.appendChild(w); setTimeout(() => w.remove(), 700); });
+    if (!fine) return;
+    a.addEventListener('pointermove', e => { const r = a.getBoundingClientRect(); a.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .25}px)`; });
+    a.addEventListener('pointerleave', () => a.style.transform = '');
+  });
+};
+S.fxTilt = el => {
+  if (!el || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const card = el.querySelector('.pcard');
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 14).toFixed(2)}deg)`; card.style.setProperty('--gx', (x + .5) * 100 + '%'); card.style.setProperty('--gy', (y + .5) * 100 + '%'); card.classList.add('hot'); });
+  el.addEventListener('pointerleave', () => { card.style.transform = ''; card.classList.remove('hot'); });
+};
+const ico24 = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const devSection = () => `<section class="ldev" id="l-dev">${pat}<i class="dglow"></i>
+    <div class="dv-art rv"><div class="pcard"><i class="ring"></i><svg class="star" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#E3B451" stroke-width="1.2"><rect x="30" y="30" width="140" height="140" rx="4"/><rect x="30" y="30" width="140" height="140" rx="4" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="96" stroke-dasharray="2 6"/></g></svg><img src="assets/developer.webp" alt="${S.dev.name}، مصمّم منصّة سِراج ومطوّرها" loading="lazy"><i class="glare"></i>
+      <span class="chip c1">${ico24('<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>')}تصميم</span><span class="chip c2">${ico24('<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>')}برمجة</span><span class="chip c3">${ico24('<path d="M4 5h11a4 4 0 0 1 4 4v10H8a4 4 0 0 1-4-4z"/><path d="M8 10h7M8 14h5"/>')}محتوى تعليمي</span></div></div>
+    <div class="dv-txt rv" style="--d:120ms"><span class="eyebrow">صانع المنصّة</span>
+      <h2><small>صمّم المنصّة وطوّرها</small><span class="dn">${S.dev.name}</span></h2>
+      <p>بنى <b>سِراج</b> ليكون رفيق المعلّم على السبورة الذكية ورفيق التلميذ في البيت: المنهج العراقي الابتدائي كاملاً، دروساً تُرى وتُسمع وتُلمس، حتى يفهم الطفل الفكرة حين يراها تتحرّك أمامه.</p>
+      <blockquote>﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</blockquote>
+      ${S.social()}
+    </div></section>`;
+
 /* ---------- landing (welcome page) ---------- */
 const ico = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const leafIco = ico('<path d="M10 38C10 20 22 10 40 10c0 18-10 30-28 28z"/><path d="M10 38 28 20"/>');
@@ -111,6 +148,7 @@ function landingFx() {
     if (el.dataset.n) count(el); else el.classList.add('in');
     if (el.classList.contains('dwrap') && !filmOn) { filmOn = true; demoFilm(); } }), {threshold: .18});
   root.querySelectorAll('.rv,[data-n]').forEach(el => io.observe(el));
+  S.fxSocial(root); S.fxTilt($('.dv-art', root));
 }
 function demoFilm() {
   const box = $('#demoFilm'); if (!box) return;
@@ -136,7 +174,7 @@ function login() {
     parent: ['متابعة مطمئنة', 'يرى ما أنجزه ابنه وما يحتاج مراجعة، مع نصائح بسيطة للمذاكرة في البيت.']};
   app.innerHTML = `<div class="landing">
     <header class="lnav"><a class="lg" href="#login" aria-label="سراج"><svg viewBox="0 0 100 100"><use href="#logo"/></svg><b>سِراج</b></a>
-      <nav><a href="#" data-to="l-demo">جولة</a><a href="#" data-to="l-feat">المزايا</a><a href="#" data-to="l-roles">لمن؟</a><a href="#" data-to="l-books">الكتب</a></nav>
+      <nav><a href="#" data-to="l-demo">جولة</a><a href="#" data-to="l-feat">المزايا</a><a href="#" data-to="l-roles">لمن؟</a><a href="#" data-to="l-books">الكتب</a><a href="#" data-to="l-dev">المطوّر</a></nav>
       <button class="btn gold sm" data-to="l-form">ادخل الآن</button></header>
     <section class="lhero">${pat}<i class="glow g1"></i><i class="glow g2"></i>
       <div class="lh-txt">
@@ -145,6 +183,7 @@ function login() {
         <p>كل كتب الصفوف من الأول إلى السادس، دروساً حيّة بين يديك: أفلام شرح متحركة، وتلاوات بأصوات كبار القرّاء، وأنشطة يلعبها الطالب بيده.</p>
         <div class="row"><button class="btn gold lg" data-to="l-form">ابدأ التعلّم مجاناً</button><button class="btn ghost light lg" data-to="l-demo">شاهد درساً</button></div>
         <ul class="lstats"><li><b data-n="6">٠</b>صفوف</li><li><b data-n="${Object.keys(S.content).length}">٠</b>كتاباً</li><li><b data-n="${nLessons}">٠</b>درساً تفاعلياً</li><li><b data-n="3">٠</b>قرّاء</li></ul>
+        <button class="credit" data-to="l-dev"><img src="assets/developer.webp" alt=""><span><small>تصميم وتطوير</small><b>${S.dev.name}</b></span><i>←</i></button>
       </div>
       <div class="lh-art" aria-hidden="true">${lantern()}
         <span class="orb o1">ب</span><span class="orb o2">٣+٢</span><span class="orb o3" dir="ltr">ABC</span><span class="orb o4">${leafIco}</span><span class="orb o5">${globeIco}</span>
@@ -168,6 +207,7 @@ function login() {
       <div class="lhd rv"><span class="eyebrow">المكتبة</span><h2>كتب المنهج كلّها، كتاباً كتاباً</h2></div>
       <div class="marq rv"><div class="mtrack">${[0, 1].map(() => subs.map(([k, sub]) => `<div class="mb" style="--c:${sub.color}">${S.art ? S.art('cov-' + k) : ''}<b>${sub.short}</b></div>`).join('')).join('')}</div></div>
     </section>
+    ${devSection()}
     <section class="lstart">${pat}
       <div class="ls-side rv"><svg class="mark" viewBox="0 0 100 100"><use href="#logo"/></svg><h2>جاهز تبدأ؟</h2>
         <p class="verse">﴿ وَدَاعِيًا إِلَى اللَّهِ بِإِذْنِهِ وَسِرَاجًا مُّنِيرًا ﴾</p><p class="sub">اختر صفتك واكتب اسمك، ويُحفظ تقدّمك على هذا الجهاز.</p></div>
@@ -183,7 +223,7 @@ function login() {
       ${recent.length ? `<div><label>دخلت سابقاً</label><div class="recent">${recent.map((p, i) => `<button class="chip" data-p="${i}">${esc(p.name)} · ${roleName[p.role]}</button>`).join('')}</div></div>` : ''}
       <p class="note">التقدّم يُحفظ على هذا الجهاز.</p>
     </section>    </section>
-    <footer class="lfoot"><span><svg viewBox="0 0 100 100"><use href="#logo"/></svg> سِراج · منصة المنهج العراقي التفاعلية</span><span>تطوير: مؤمن العبيدي</span></footer>
+    <footer class="lfoot"><span><svg viewBox="0 0 100 100"><use href="#logo"/></svg> سِراج · منصة المنهج العراقي التفاعلية</span><span>تصميم وتطوير: ${S.dev.name} ${S.social(true)}</span></footer>
   </div>`;
   landingFx();
   const nm = $('#nm'), go = $('#go');
