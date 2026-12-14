@@ -10,7 +10,7 @@ SIRAJ.subjects = {
   english:  {name:"English for Iraq", short:"الإنكليزي", color:"var(--eng)"}
 };
 SIRAJ.grades = [
-  {n:1, name:"الأول",  books:{islamic:56, reading:112, math:188, science:200}},
+  {n:1, name:"الأول",  books:{islamic:56, reading:128, math:188, science:200}},
   {n:2, name:"الثاني", books:{islamic:64, reading:120, math:180, science:196}},
   {n:3, name:"الثالث", books:{islamic:72, reading:144, math:176, science:196}},
   {n:4, name:"الرابع", books:{islamic:72, reading:148, grammar:80, math:196, science:216, social:64, english:119}},

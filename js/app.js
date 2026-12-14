@@ -322,6 +322,8 @@ function homeParent() {
     <ol class="how wide"><li><b>اسمعا معاً</b>شغّل التلاوة واطلب منه أن يردّد بعد القارئ، ثم كرّر الآية ثلاث مرات.</li><li><b>دعه يحاول</b>في الأنشطة والاختبار؛ النجوم تشجعه على الإعادة حتى يتقن.</li><li><b>راجع الضعيف</b>الدروس في عمود «يحتاج مراجعة» حصل فيها على نجمة واحدة.</li></ol>`);
 }
 
+const bookTitle = (n, k) => (S.bookTitles || {})[n + '-' + k] || S.subjects[k].name;
+S.bookTitles = {'1-reading': 'قراءتي الجديدة'};
 function booksGrid(n) {
   const g = S.grades.find(x => x.n === n), p = prog();
   return `<div class="books">${Object.entries(g.books).map(([k, pages]) => {
@@ -329,7 +331,7 @@ function booksGrid(n) {
       const done = ls.filter((_, i) => p[key + '-' + (i + 1)]).length;
       return `<button class="book" style="--c:${sub.color}" onclick="location.hash='g${n}-${k}'">
         <div class="cover">${S.art ? S.art("cov-" + k) : pat}<h3>${sub.short}</h3><i class="spine"></i><i class="edge"></i></div>
-        <div class="meta"><b>${sub.name}</b><span class="tag ${built ? 'on' : ''}">${built ? ar(built) + ' دروس تفاعلية جاهزة' : 'قيد الإعداد'} · ${ar(pages)} صفحة</span>
+        <div class="meta"><b>${bookTitle(n, k)}</b><span class="tag ${built ? 'on' : ''}">${built ? ar(built) + ' دروس تفاعلية جاهزة' : 'قيد الإعداد'} · ${ar(pages)} صفحة</span>
         ${ls.length ? `<div class="pbar"><i style="width:${done / ls.length * 100}%"></i></div>` : ''}</div></button>`;
     }).join('')}</div>`;
 }
@@ -351,7 +353,7 @@ function book(n, k) {
     }).join('')}</div>`
     : `<div class="empty"><h2>هذا الكتاب قيد الإعداد</h2><p>كتاب ${sub.name} للصف ${g.name} (${ar(g.books[k])} صفحة) محفوظ في المنصة، ودروسه التفاعلية تُبنى درساً درساً.</p></div>`;
   shell(`<a href="#home">الصفوف</a> ‹ <a href="#g${n}">الصف ${g.name}</a> ‹ ${sub.short}`,
-    `<div class="hero"><div><h1>${sub.name}</h1><p>الصف ${g.name} الابتدائي</p></div></div>${body}`);
+    `<div class="hero"><div><h1>${bookTitle(n, k)}</h1><p>الصف ${g.name} الابتدائي</p></div></div>${body}`);
 }
 
 function lesson(n, k, i) {
