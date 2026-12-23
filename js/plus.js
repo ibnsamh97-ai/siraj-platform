@@ -13,7 +13,7 @@ const PAGES = ['about', 'search', 'daily', 'review'];
 const css = document.createElement('style');
 css.textContent = `
 .plusbar{display:flex;gap:8px;flex-wrap:wrap}.plusbar button{background:color-mix(in srgb,var(--gold2) 22%,transparent);color:inherit;border:1px solid color-mix(in srgb,var(--gold2) 50%,transparent);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}
-.pg{max-width:1100px;margin:0 auto;display:block;width:100%}.pg h1{font-size:clamp(28px,4vw,42px);margin:6px 0 14px}
+.sjp{max-width:1180px;margin:0 auto;width:100%}.sjp h1{font-size:clamp(28px,4vw,42px);margin:6px 0 14px}
 .dev{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(20px,4vw,48px);align-items:center;background:var(--teal);color:#F7EFD8;border-radius:28px;padding:clamp(22px,4vw,48px);position:relative;overflow:hidden}
 .dev .pat{position:absolute;inset:0;color:var(--gold);opacity:.12;pointer-events:none}
 .dev figure{margin:0;position:relative}.dev img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;border:4px solid var(--gold2);box-shadow:0 20px 50px #0007}
@@ -40,8 +40,9 @@ document.head.append(css);
 /* أزرار في الشريط العلوي */
 addEventListener('siraj:shell', () => {
   const tools = $('header.top .tools'); if (!tools || $('.plusbar')) return;
-  const b = document.createElement('div'); b.className = 'plusbar';
-  b.innerHTML = `<button data-h="search">بحث</button>${me()?.role === 'student' ? '<button data-h="daily">تحدّي اليوم</button><button data-h="review">مراجعتي</button>' : '<button data-h="daily">تحدّي الصف</button>'}<button data-h="about">عن المنصّة</button>`;
+  const b = document.createElement('nav'); b.className = 'plusbar'; b.setAttribute('aria-label', 'التنقّل'); const cur = location.hash.slice(1) || 'home';
+  const bt = (h, t) => `<button data-h="${h}" title="${t}" aria-label="${t}" ${cur === h ? 'aria-current="page"' : ''}>${S.ic[h] || S.ic.book}<span>${t}</span></button>`;
+  b.innerHTML = `${bt('home', 'الرئيسية')}${bt('g' + (me()?.grade || 1), 'الكتب')}${me()?.role === 'student' ? bt('daily', 'تحدّي اليوم') + bt('review', 'مراجعتي') : bt('daily', 'تحدّي الصف')}${bt('search', 'بحث')}${bt('about', 'عن المنصّة')}`;
   b.querySelectorAll('button').forEach(x => x.onclick = () => location.hash = x.dataset.h);
   tools.before(b);
 });
@@ -53,7 +54,7 @@ const crumbs = t => { const c = $('header.top .crumbs'); if (c) c.innerHTML = `<
 function about(m) {
   crumbs('عن المنصّة');
   const L = all(), books = Object.keys(S.lessons).filter(k => S.content[k]).length;
-  m.innerHTML = `<div class="pg">
+  m.innerHTML = `<div class="sjp">
   <section class="dev">${pat}
     <figure><img src="assets/developer.webp" alt="مؤمن العبيدي، مطوّر منصّة سِراج"></figure>
     <div style="position:relative"><span class="tag">مطوّر المنصّة ومؤسّسها</span><h1>مؤمن العبيدي</h1>
@@ -61,7 +62,7 @@ function about(m) {
       <p>الفكرة بسيطة: الطفل يفهم حين يرى الفكرة تتحرّك أمامه، ويحفظ حين يشارك، ويثبت ما تعلّمه حين يختبر نفسه ويرى تقدّمه.</p>
       <blockquote>﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</blockquote>${S.social?.() || ''}</div>
   </section>
-  <div class="nums"><div><b>${ar(6)}</b><span>صفوف</span></div><div><b>${ar(books)}</b><span>كتاباً تفاعلياً</span></div><div><b>${ar(L.length)}</b><span>درساً جاهزاً</span></div><div><b>${ar(7)}</b><span>مواد دراسية</span></div></div>
+  <div class="nums"><div><b data-cnt>${ar(6)}</b><span>صفوف</span></div><div><b data-cnt>${ar(books)}</b><span>كتاباً تفاعلياً</span></div><div><b data-cnt>${ar(L.length)}</b><span>درساً جاهزاً</span></div><div><b data-cnt>${ar(7)}</b><span>مواد دراسية</span></div></div>
   <h2 class="sec">ماذا تقدّم سِراج؟</h2>
   <div class="feats">
     <div><b>المنهج كاملاً</b>كلّ كتب الابتدائية: الإسلامية، القراءة، القواعد، الرياضيات، العلوم، الاجتماعيات، والإنكليزي، مع صفحات الكتاب الأصلية داخل كلّ درس.</div>
@@ -78,23 +79,27 @@ function about(m) {
   S.fxSocial?.(m);
 }
 
+const row = (x, j, stars) => `<button class="hit mv-st" style="--i:${j};--c:${S.subjects[x.s].color}" data-h="${x.h}"><i>${S.ic[x.s]}</i><span><small>الصف ${gname(x.g)} · ${sub(x.s)}</small><b>${x.t2 || esc(x.t)}</b>${stars == null ? '' : `<span class="stars">${[1, 2, 3].map(y => `<i class="${y <= stars ? 'on' : ''}">${S.ic.star}</i>`).join('')}</span>`}</span></button>`;
+const links = m => m.querySelectorAll('[data-h]').forEach(b => b.onclick = () => location.hash = b.dataset.h);
 function search(m) {
   crumbs('البحث');
-  const L = all();
-  m.innerHTML = `<div class="pg"><h1>ابحث في كلّ دروس المنصّة</h1>
-    <input class="srch" id="q" placeholder="اكتب: الكسور، سورة الملك، الضوء، بغداد…" autofocus>
-    <div class="chips" id="gf"><button class="on" data-g="0">كلّ الصفوف</button>${S.grades.map(g => `<button data-g="${g.n}">${g.name}</button>`).join('')}</div>
-    <p class="note" id="cnt"></p><div class="res" id="res"></div></div>`;
-  let G = 0;
+  const L = all(), subs = Object.keys(S.subjects);
+  m.innerHTML = `<div class="sjp"><h1>ابحث في كلّ دروس المنصّة</h1>
+    <label class="sbox">${S.ic.search}<input class="srch" id="q" type="search" enterkeyhint="search" placeholder="اسم الدرس أو المادة" aria-label="ابحث عن درس" autofocus></label>
+    <div class="chips" id="gf" role="group" aria-label="الصف"><button class="on" data-g="0">كلّ الصفوف</button>${S.grades.map(g => `<button data-g="${g.n}">${g.name}</button>`).join('')}</div>
+    <div class="sj-tabs" id="sf" role="group" aria-label="المادة">${subs.map(s => `<button data-s="${s}" style="--c:${S.subjects[s].color}">${S.ic[s]}<span>${sub(s)}</span></button>`).join('')}</div>
+    <p class="note" id="cnt" aria-live="polite"></p><div class="res" id="res"></div></div>`;
+  let G = 0, B = '';
   const run = () => {
-    const q = norm($('#q').value.trim()), words = q.split(/\s+/).filter(Boolean);
-    const r = L.filter(x => (!G || x.g === G) && words.every(w => norm(x.t + ' ' + sub(x.s)).includes(w))).slice(0, 120);
-    $('#cnt').textContent = words.length ? `${ar(r.length)} نتيجة` : 'اكتب كلمة للبحث';
-    $('#res').innerHTML = words.length ? r.map(x => `<button data-h="${x.h}"><small>الصف ${gname(x.g)} · ${sub(x.s)}</small>${esc(x.t)}</button>`).join('') : '';
-    $('#res').querySelectorAll('button').forEach(b => b.onclick = () => location.hash = b.dataset.h);
+    const q = norm($('#q').value.trim()), words = q.split(/\s+/).filter(Boolean), on = words.length || B || G;
+    const all_ = L.filter(x => (!G || x.g === G) && (!B || x.s === B) && words.every(w => norm(x.t + ' ' + sub(x.s)).includes(w))), r = all_.slice(0, 60);
+    $('#cnt').textContent = !on ? 'جرّب واحداً من هذه:' : !r.length ? 'لا يوجد درس بهذا الاسم. جرّب كلمة أقصر، أو اختر «كلّ الصفوف».' : `${S.cnt(all_.length, 'درس واحد', 'درسان', 'دروس', 'درساً')}${all_.length > 60 ? '، هذه أوّل ٦٠. اكتب كلمة لتضييق النتائج.' : ''}`;
+    $('#res').innerHTML = on ? r.map((x, j) => row(x, j)).join('') : ['الكسور', 'سورة الملك', 'الضوء', 'القلب', 'بغداد', 'المغناطيس', 'الضرب', 'الماء'].map((w, j) => `<button class="sug mv-st" style="--i:${j}" data-w="${w}">${S.ic.search}<b>${w}</b></button>`).join('');
+    links($('#res')); $('#res').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { $('#q').value = b.dataset.w; run(); });
   };
   $('#q').oninput = run;
   $('#gf').querySelectorAll('button').forEach(b => b.onclick = () => { G = +b.dataset.g; $('#gf').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); run(); });
+  $('#sf').querySelectorAll('button').forEach(b => b.onclick = () => { B = B === b.dataset.s ? '' : b.dataset.s; $('#sf').querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.s === B)); run(); });
   run();
 }
 
@@ -108,11 +113,12 @@ function daily(m) {
   const pool = all().filter(x => x.g === n).map(x => ({...x, step: S.content[x.k][x.i].steps.find(s => QUIZ.test(s.name))})).filter(x => x.step);
   const picks = []; while (picks.length < 3 && pool.length) picks.push(pool.splice(rnd(pool.length), 1)[0]);
   const doneK = 'daily:' + (u?.id || 'guest') + ':' + day; let got = st(doneK) || [];
-  m.innerHTML = `<div class="pg"><h1>تحدّي اليوم — الصف ${gname(n)}</h1><p class="note">ثلاثة أنشطة من دروسك، تتجدّد كلّ يوم. أكملها لتربح نجوماً إضافية.</p>
-    <div class="chips" id="tabs">${picks.map((p, j) => `<button data-j="${j}">${ar(j + 1)}. ${esc(p.t)} ${got.includes(j) ? '✓' : ''}</button>`).join('')}</div>
+  m.innerHTML = `<div class="sjp"><section class="sj-hero d">${pat}<div class="sj-ht"><h1>تحدّي اليوم</h1><p>ثلاثة أنشطة من دروس الصف ${gname(n)}، تتجدّد كلّ يوم.</p></div><span id="dr"></span></section>
+    <div class="sj-quest" id="tabs">${picks.map((p, j) => `<button class="mv-st" data-j="${j}" style="--i:${j};--c:${S.subjects[p.s].color}"><i>${ar(j + 1)}</i><span><small>${sub(p.s)}</small><b>${esc(p.t)}</b></span></button>`).join('')}</div>
     <div class="chal" id="st"></div><p class="noprint"><button class="btn ghost" id="go">افتح الدرس كاملاً</button></p></div>`;
   let cur = 0;
-  const show = j => { cur = j; $('#tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.j === j));
+  const show = j => { cur = j; $('#tabs').querySelectorAll('button').forEach(b => { const q = +b.dataset.j, ok = got.includes(q); b.classList.toggle('on', q === j); b.classList.toggle('ok', ok); b.querySelector('i').innerHTML = ok ? S.ic.check : ar(q + 1); });
+    $('#dr').innerHTML = S.ring(got.length / picks.length, `${ar(got.length)}/${ar(picks.length)}`, 'lg');
     const el = $('#st'); el.innerHTML = '';
     picks[j].step.render(el, {done: () => { if (!got.includes(j)) { got.push(j); localStorage.setItem('siraj:' + doneK, JSON.stringify(got)); S.cheer?.(got.length === picks.length ? 'أكملتَ تحدّي اليوم! بطل 🏆' : 'أحسنت! انتقل للتحدّي التالي', 'badge'); show(j); } }, mark: () => {}, say: S.say});
   };
@@ -128,20 +134,19 @@ function review(m) {
   const weak = L.filter(x => p[x.k + '-' + x.i] && p[x.k + '-' + x.i] < 3);
   const old = L.filter(x => p[x.k + '-' + x.i] === 3 && t[x.k + '-' + x.i] && Date.now() - t[x.k + '-' + x.i] > 5 * 864e5);
   const books = Object.keys(S.content).map(k => { const ls = L.filter(x => x.k === k), d = ls.filter(x => p[x.k + '-' + x.i]).length; return {k, n: ls.length, d}; }).filter(b => b.d);
-  const card = x => `<button data-h="${x.h}"><small>الصف ${gname(x.g)} · ${sub(x.s)} ${'★'.repeat(p[x.k + '-' + x.i] || 0)}</small>${esc(x.t)}</button>`;
-  m.innerHTML = `<div class="pg"><h1>مراجعتي الذكية</h1>
-    <h2 class="sec">دروس تحتاج تقوية (أقلّ من ٣ نجوم)</h2><div class="res">${weak.map(card).join('') || '<p class="note">ممتاز! لا توجد دروس ضعيفة.</p>'}</div>
-    <h2 class="sec">حان وقت مراجعتها (مضى عليها أكثر من ٥ أيام)</h2><div class="res">${old.slice(0, 30).map(card).join('') || '<p class="note">لا شيء الآن.</p>'}</div>
-    <h2 class="sec">تقدّمي في الكتب والشهادات</h2><div class="res">${books.map(b => { const [g, s] = b.k.split('-'), pc = Math.round(b.d / b.n * 100);
-      return `<div class="chal" style="margin:0"><small style="color:var(--gold);font-weight:700">الصف ${gname(+g)}</small><h3 style="margin:4px 0">${S.subjects[s].name}</h3>
-      <div style="background:#0001;border-radius:99px;height:12px"><div style="width:${pc}%;background:var(--teal);height:100%;border-radius:99px"></div></div>
-      <p class="note">${ar(b.d)} من ${ar(b.n)} درساً (${ar(pc)}٪)</p>${pc >= 80 ? `<button class="btn gold" data-c="${b.k}">شهادتي</button>` : '<small class="note">أكمل ٨٠٪ لتحصل على شهادة</small>'}</div>`; }).join('') || '<p class="note">ابدأ أوّل درس لترى تقدّمك هنا.</p>'}</div></div>`;
-  m.querySelectorAll('[data-h]').forEach(b => b.onclick = () => location.hash = b.dataset.h);
-  m.querySelectorAll('[data-c]').forEach(b => b.onclick = () => cert(m, b.dataset.c, u));
+  const none = t => `<p class="sj-none">${S.ic.check}${t}</p>`, pt = p, ls = (a, t) => a.length ? `<div class="res">${a.slice(0, 30).map((x, j) => row(x, j, pt[x.k + '-' + x.i] || 0)).join('')}</div>` : none(t);
+  m.innerHTML = `<div class="sjp"><h1>مراجعتي الذكية</h1>
+    <h2 class="sec">دروس تحتاج تقوية</h2>${ls(weak, Object.keys(p).length ? 'كلّ دروسك بثلاث نجوم.' : 'أكمل أوّل درس، وما يحتاج تقوية يظهر هنا.')}
+    <h2 class="sec">حان وقت مراجعتها</h2>${ls(old, 'لا شيء اليوم. الدرس الذي يمضي عليه ٥ أيام يرجع إلى هنا.')}
+    <h2 class="sec">كتبي وشهاداتي</h2>${books.length ? `<div class="res">${books.map((b, j) => { const [g, s] = b.k.split('-'), pc = b.d / b.n;
+      return `<div class="sj-bk mv-st" style="--i:${j};--c:${S.subjects[s].color}">${S.ring(pc)}<div><small>الصف ${gname(+g)}</small><h3>${sub(s)}</h3><p>${ar(b.d)} من ${ar(b.n)} درساً</p>
+      ${pc >= .8 ? `<button class="btn gold" data-c="${b.k}">شهادتي</button>` : `<small>الباقي للشهادة: ${ar(Math.ceil(b.n * .8) - b.d)}</small>`}</div></div>`; }).join('')}</div>` : none('ابدأ أوّل درس لترى تقدّمك هنا.')}</div>`;
+  links(m);
+  m.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cert(m, b.dataset.c, u); scrollTo(0, 0); });
 }
 function cert(m, k, u) {
   const [g, s] = k.split('-'), p = prog(), stars = Object.entries(p).filter(([x]) => x.startsWith(k + '-')).reduce((a, [, v]) => a + v, 0);
-  m.innerHTML = `<div class="pg"><div class="cert">${pat.replace('class="pat"', 'class="pat" style="position:absolute;inset:0;color:var(--gold);opacity:.08"')}
+  m.innerHTML = `<div class="sjp"><div class="cert">${pat.replace('class="pat"', 'class="pat" style="position:absolute;inset:0;color:var(--gold);opacity:.08"')}
     <svg viewBox="0 0 100 100" width="90"><use href="#logo"/></svg><h1>شهادة إتمام</h1><p style="font-size:20px">تشهد منصّة سِراج بأنّ التلميذ/ة</p>
     <div class="nm">${esc(u?.name || '')}</div><p style="font-size:22px">قد أتمّ كتاب <b>${S.subjects[s].name}</b> للصفّ <b>${gname(+g)}</b> الابتدائي<br>وجمع <b>${ar(stars)}</b> نجمة. بارك الله فيه وزاده علماً.</p>
     <p style="margin-top:30px;display:flex;justify-content:space-between"><span>التاريخ: ${new Date().toLocaleDateString('ar-IQ')}</span><span>مطوّر المنصّة: مؤمن العبيدي</span></p></div>

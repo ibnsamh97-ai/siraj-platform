@@ -42,14 +42,7 @@ const BADGES = [
   ['first', '🌟', 'أوّل نجمة', s => s.lessons >= 1], ['five', '📚', 'خمسة دروس', s => s.lessons >= 5], ['ten', '🏅', 'عشرة دروس', s => s.lessons >= 10],
   ['master', '💎', 'المُتقِن: ٥ دروس بثلاث نجوم', s => s.perfect >= 5], ['streak', '🔥', 'المواظب: ٣ أيام متتالية', s => s.streak >= 3],
   ['multi', '🧭', 'المستكشف: ٣ مواد', s => s.subjects >= 3], ['week', '🚀', 'نجم الأسبوع: ٧ دروس في أسبوع', s => s.week >= 7]];
-const stats = id => {
-  const p = st.get('p:' + id, {}), t = st.get('t:' + id, {}), days = new Set(Object.values(t).map(x => new Date(x).toISOString().slice(0, 10)));
-  let streak = 0; for (let d = new Date(); days.has(d.toISOString().slice(0, 10)); d.setDate(d.getDate() - 1)) streak++;
-  const xp = Object.values(p).reduce((a, b) => a + b * 10, 0);
-  return {xp, level: 1 + Math.floor(xp / 100), lessons: Object.keys(p).length, perfect: Object.values(p).filter(x => x === 3).length, streak,
-    subjects: new Set(Object.keys(p).map(k => k.split('-')[1])).size, week: Object.values(t).filter(x => Date.now() - x < 7 * 864e5).length};
-};
-S.stats = stats;
+const stats = S.stats;
 addEventListener('siraj:mark', e => {
   const {stars, prev} = e.detail, u = me(); if (!u) return;
   if (stars > prev) { burst(); S.cheer(`${pick(PRAISE)} +${ar((stars - prev) * 10)} نقطة`); }
@@ -66,8 +59,7 @@ addEventListener('siraj:shell', () => {
     $('.top .who')?.insertAdjacentHTML('afterend', `<span class="xp" title="نقاطك">⭐ ${ar(s.xp)} · المستوى ${ar(s.level)}</span>`);
     if (location.hash === '#home' || location.hash === '') {
       const got = st.get('b:' + u.id, []);
-      ($('.welcome') || $('main'))?.insertAdjacentHTML($('.welcome') ? 'afterend' : 'beforeend', `<h2 class="sec">أوسمتي</h2><div class="badges">${BADGES.map(([k, ic, n]) => `<div class="bdg ${got.includes(k) ? 'on' : ''}"><b>${ic}</b><span>${n}</span></div>`).join('')}</div>
-        <div class="lvl"><span>المستوى ${ar(s.level)}</span><div class="pbar"><i style="width:${s.xp % 100}%"></i></div><small>${ar(100 - s.xp % 100)} نقطة للمستوى التالي</small></div>`);
+      $('main')?.insertAdjacentHTML('beforeend', `<h2 class="sec">أوسمتي</h2><div class="badges">${BADGES.map(([k, ic, n, f]) => `<div class="bdg ${got.includes(k) || f(s) ? 'on' : ''}"><b>${ic}</b><span>${n}</span></div>`).join('')}</div>`);
     }
     usage(u);
   }

@@ -67,7 +67,7 @@ S.ui.story = (el, scenes, {title, cast = {}} = {}) => {
   el.innerHTML = `${title ? `<h3 class="center" style="font-size:30px;margin:0 0 10px">${title}</h3>` : ''}
   <div class="story"><svg class="st-stage" viewBox="0 0 800 450" role="img">${CSS}<defs><radialGradient id="stBall" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a1d0c" stop-opacity=".3"/></radialGradient><linearGradient id="stCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1a22" stop-opacity=".35"/></linearGradient><radialGradient id="stLight" cx=".3" cy=".15" r="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1d1e" stop-opacity=".32"/></radialGradient><linearGradient id="stFloor" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><g class="bg"></g><rect width="800" height="450" fill="url(#stFloor)" pointer-events="none"/><rect width="800" height="450" fill="url(#stLight)" pointer-events="none"/><g class="props"></g><g class="cast"></g><g class="bub"></g></svg>
   <div class="st-cap"><b class="st-who"></b><p class="st-t"></p></div>
-  <div class="st-ctl"><button class="btn ghost" data-a="prev">→ السابق</button><button class="btn gold" data-a="play">▶ شغّل القصة</button><button class="btn ghost" data-a="next">التالي ←</button><div class="st-dots">${scenes.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div></div></div>`;
+  <div class="st-ctl"><button class="btn ghost" data-a="prev">المشهد السابق</button><button class="btn gold" data-a="play">▶ شغّل القصة</button><button class="btn ghost" data-a="next">المشهد التالي</button><div class="st-dots">${scenes.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div></div></div>`;
   const svg = $('svg', el), bg = $('.bg', svg), props = $('.props', svg), castG = $('.cast', svg), bub = $('.bub', svg);
   const who = $('.st-who', el), tx = $('.st-t', el), play = $('[data-a=play]', el);
   let k = -1, playing = false, timer, token = 0, curBg;
@@ -115,7 +115,7 @@ S.ui.story = (el, scenes, {title, cast = {}} = {}) => {
     const min = Math.max(3500, scenes[k].t.length * 75) - (Date.now() - t0);
     timer = setTimeout(() => { if (my !== token) return; if (k < scenes.length - 1) { show(k + 1); run(); } else stop(); }, spoke ? 700 : Math.max(400, min));
   };
-  play.onclick = () => { if (playing) return stop(); playing = true; play.textContent = '❚❚ إيقاف'; if (k >= scenes.length - 1) show(0); run(); };
+  play.onclick = () => { if (playing) return stop(); playing = true; play.textContent = '⏸ إيقاف'; if (k >= scenes.length - 1) show(0); run(); };
   $('[data-a=next]', el).onclick = () => { const p = playing; stop(); show(k + 1); if (p) play.click(); };
   $('[data-a=prev]', el).onclick = () => { const p = playing; stop(); show(k - 1); if (p) play.click(); };
   el.querySelectorAll('.st-dots i').forEach(d => d.onclick = () => { stop(); show(+d.dataset.i); });

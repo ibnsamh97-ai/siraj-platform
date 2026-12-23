@@ -4,14 +4,12 @@
 /* انتقال الصفحة */
 #app>main{animation:mv-page var(--d-page) var(--e-out) backwards}
 @keyframes mv-page{from{opacity:0;transform:translateY(18px)}}
-.top{animation:mv-fade .4s var(--e-soft) both}
-@keyframes mv-fade{from{opacity:0}}
 /* دخول متتابع */
 .mv-st{animation:mv-rise var(--d-sec) var(--e-out) backwards;animation-delay:calc(min(var(--i,0),10) * 55ms)}
 @keyframes mv-rise{from{opacity:0;transform:translateY(22px) scale(.98)}}
 /* تبدّل خطوات الدرس */
-#stage.mv-step>*{animation:mv-step .45s var(--e-out) backwards}
-#stage.mv-step>*:nth-child(2){animation-delay:60ms}#stage.mv-step>*:nth-child(3){animation-delay:120ms}#stage.mv-step>*:nth-child(n+4){animation-delay:160ms}
+#stage.mv-step>.sj-host>*{animation:mv-step .45s var(--e-out) backwards}
+#stage.mv-step>.sj-host>*:nth-child(2){animation-delay:60ms}#stage.mv-step>.sj-host>*:nth-child(3){animation-delay:120ms}#stage.mv-step>.sj-host>*:nth-child(n+4){animation-delay:160ms}
 @keyframes mv-step{from{opacity:0;transform:translateX(-24px)}}
 /* عقد العنصر التفاعلي */
 button,.btn,a.sb,.chip{transition:transform var(--d-micro) var(--e-out),box-shadow var(--d-comp) var(--e-out),background-color var(--d-micro) var(--e-soft),border-color var(--d-micro) var(--e-soft),color var(--d-micro) var(--e-soft)}
@@ -31,4 +29,4 @@ button:not(:disabled):active,.btn:not(:disabled):active{transform:scale(.97);tra
 .mv-burst{position:fixed;z-index:999;pointer-events:none;inset:0}
 .mv-burst i{position:absolute;left:50%;top:45%;width:26px;height:26px;margin:-13px;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);background:#F3C44E;animation:mv-star .9s var(--e-out) forwards}
 @keyframes mv-star{0%{transform:translate(0,0) scale(.2);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(160deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){#app>main,.top,.mv-st,#stage.mv-step>*,.steps button[aria-selected=true]{animation:none!important}.mv-burst{display:none}}
+@media(prefers-reduced-motion:reduce){#app>main,.top,.mv-st,#stage.mv-step>.sj-host>*,.steps button[aria-selected=true]{animation:none!important}.mv-burst{display:none}}

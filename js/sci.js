@@ -12,7 +12,7 @@ const say = t => S.say?.(t);
 
 /* شرح متحرك: كل مشهد رسم كبير وجملة؛ تشغيل تلقائي مع الصوت */
 S.ui.explain = (el, scenes) => {
-  el.innerHTML = `<div class="xpl"><div class="xpl-pic"></div><p class="xpl-t"></p><div class="xpl-bar"><button class="btn ghost" id="xp">→ السابق</button><span class="xpl-dots">${scenes.map(() => '<i></i>').join('')}</span><button class="btn" id="xn">التالي ←</button></div></div>`;
+  el.innerHTML = `<div class="xpl"><div class="xpl-pic"></div><p class="xpl-t"></p><div class="xpl-bar"><button class="btn ghost" id="xp">الصورة السابقة</button><span class="xpl-dots">${scenes.map(() => '<i></i>').join('')}</span><button class="btn" id="xn">الصورة التالية</button></div></div>`;
   let k = 0;
   const show = () => {
     const [pic, t] = scenes[k];
